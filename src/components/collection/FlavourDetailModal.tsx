@@ -144,7 +144,7 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
                 </div>
 
                 <p className="text-[10px] font-extrabold uppercase tracking-widest text-gray-500">
-                  {product.category}
+                  {product.productFamily ?? product.category}
                 </p>
                 <h2 className="text-xl sm:text-2xl font-black text-white leading-tight mt-0.5">
                   {product.name}
@@ -199,16 +199,34 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
               </div>
             </div>
 
-            {product.referenceUrl && (
-              <a
-                href={product.referenceUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-[#39FF14] hover:underline pt-1"
-              >
-                Official Product Link <ExternalLink size={12} />
-              </a>
-            )}
+            <div className="rounded-xl bg-white/[0.02] border border-white/[0.04] p-3 space-y-2">
+              <p className="text-[10px] uppercase tracking-wider font-extrabold text-gray-500">
+                Research & imagery
+              </p>
+              <p className="text-[11px] text-gray-300">
+                {product.verificationStatus ?? 'Verification status not recorded'}
+                {' · '}
+                {product.image && product.imageStatus !== 'missing'
+                  ? 'Product image available'
+                  : 'Product image missing; showing a colour-coded placeholder'}
+              </p>
+              {product.canEditions?.map(edition => (
+                <p key={`${edition.name}-${edition.region}`} className="text-[11px] text-gray-400">
+                  Can artwork: {edition.name} ({edition.region}{edition.year ? `, ${edition.year}` : ''})
+                </p>
+              ))}
+              {(product.sourceUrls?.length ? product.sourceUrls : product.referenceUrl ? [product.referenceUrl] : []).map(url => (
+                <a
+                  key={url}
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#39FF14] hover:underline pt-1 mr-3"
+                >
+                  Source <ExternalLink size={12} />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Collection Logging Details (if in Vault) */}

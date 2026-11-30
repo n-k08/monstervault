@@ -38,6 +38,8 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
           p.category.toLowerCase().includes(q) ||
           p.flavorProfile.toLowerCase().includes(q) ||
           p.region.toLowerCase().includes(q) ||
+          p.regions?.some(region => region.toLowerCase().includes(q)) ||
+          p.productFamily?.toLowerCase().includes(q) ||
           p.aliases.some(a => a.toLowerCase().includes(q))
       );
     }
@@ -48,7 +50,13 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
     }
 
     // Availability
-    if (filters.availability !== 'All') {
+    if (filters.availability === 'Current') {
+      results = results.filter(p => !p.discontinued);
+    } else if (filters.availability === 'Historical') {
+      results = results.filter(p => p.historical);
+    } else if (filters.availability === 'Limited Edition') {
+      results = results.filter(p => p.limitedEdition);
+    } else if (filters.availability !== 'All') {
       results = results.filter(p => p.countryAvailability === filters.availability);
     }
 

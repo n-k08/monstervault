@@ -5,7 +5,18 @@ export type Category =
   | 'Java' 
   | 'Rehab' 
   | 'Reserve' 
-  | 'Special / Limited Edition';
+  | 'Special / Limited Edition'
+  | 'Nitro'
+  | 'Import'
+  | 'Mixxd'
+  | 'Ripper'
+  | 'Dragon Tea'
+  | 'Hydro'
+  | 'Muscle'
+  | 'Maxx'
+  | 'Super Cola'
+  | 'M3'
+  | 'Other';
 
 export type CountryAvailability = 
   | 'India' 
@@ -39,11 +50,50 @@ export interface MonsterProduct {
   sugarType: SugarType;
   limitedEdition: boolean;
   discontinued: boolean;
-  yearIntroduced: number;
+  yearIntroduced: number | null;
   region: string;
   aliases: string[];
-  image?: string;
+  image?: string | null;
   referenceUrl?: string;
+  productFamily?: string;
+  regions?: string[];
+  releaseYear?: number | null;
+  discontinuedYear?: number | null;
+  editionName?: string | null;
+  canDesign?: string | null;
+  sourceUrls?: string[];
+  verificationStatus?: string;
+  historical?: boolean;
+  imageStatus?: 'available' | 'missing';
+  canEditions?: CanEdition[];
+}
+
+export interface MonsterCatalogueRecord {
+  id: string;
+  productName: string;
+  flavourName: string;
+  category: string;
+  subcategory: string;
+  productFamily: string;
+  region: string[];
+  releaseYear: number | null;
+  discontinuedYear: number | null;
+  availabilityStatus: string;
+  aliases: string[];
+  editionName: string | null;
+  limitedEdition: boolean;
+  discontinued: boolean;
+  canDesign: string | null;
+  image: string | null;
+  sourceUrls: string[];
+  verificationStatus: string;
+}
+
+export interface CanEdition {
+  name: string;
+  year: number | null;
+  region: string;
+  image: string | null;
 }
 
 export interface CanInstanceEntry {

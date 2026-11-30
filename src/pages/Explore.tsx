@@ -10,20 +10,13 @@ interface Props {
   onOpenDetail: (p: MonsterProduct) => void;
 }
 
-const categories = [
-  'All',
-  'Original',
-  'Ultra',
-  'Juice',
-  'Java',
-  'Rehab',
-  'Reserve',
-  'Special / Limited Edition',
-];
-
 export default function Explore({ onOpenDetail }: Props) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = useMemo(
+    () => ['All', ...new Set(monsterProducts.map(product => product.category))],
+    []
+  );
 
   const filtered = useMemo(() => {
     let results = [...monsterProducts];
@@ -33,7 +26,9 @@ export default function Explore({ onOpenDetail }: Props) {
         p =>
           p.name.toLowerCase().includes(q) ||
           p.flavorProfile.toLowerCase().includes(q) ||
-          p.aliases.some(a => a.toLowerCase().includes(q))
+          p.aliases.some(a => a.toLowerCase().includes(q)) ||
+          p.productFamily?.toLowerCase().includes(q) ||
+          p.region.toLowerCase().includes(q)
       );
     }
     if (selectedCategory !== 'All') {

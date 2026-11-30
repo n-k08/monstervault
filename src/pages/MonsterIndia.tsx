@@ -46,14 +46,14 @@ export default function MonsterIndia({ onOpenDetail }: Props) {
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#39FF14]/10 border border-[#39FF14]/30 text-[#39FF14] text-[11px] font-bold tracking-wider uppercase mb-1">
-              <Flag size={12} /> Official Monster India Roster
+              <Flag size={12} /> India-Listed Records · Recheck Current Availability
             </div>
             <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
               MONSTER ENERGY <span className="text-[#39FF14]">INDIA</span>
             </h1>
             <p className="text-xs sm:text-sm text-gray-400 max-w-lg leading-relaxed">
-              Tracking every flavour officially verified on the Monster Energy India catalogue.
-              Collect every official Indian release to earn the India Completionist trophy!
+              These eight records were previously tagged as India-listed in this project. The official page could not be
+              checked during this research run, so treat live India availability as unverified.
             </p>
 
             {pct === 100 ? (
@@ -81,7 +81,7 @@ export default function MonsterIndia({ onOpenDetail }: Props) {
           style={{ background: 'var(--bg-card)' }}
         >
           <span className="text-[10px] font-extrabold uppercase tracking-wider text-gray-500 block mb-1">
-            OFFICIAL TOTAL
+            INDIA RECORDS
           </span>
           <span className="text-2xl font-black text-white">{indiaProducts.length}</span>
         </div>

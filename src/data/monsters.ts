@@ -1,6 +1,7 @@
 import type { MonsterProduct } from '../types/monster';
+import { expandedMonsterProducts } from './expandedMonsters';
 
-export const monsterProducts: MonsterProduct[] = [
+const existingMonsterProducts: MonsterProduct[] = [
   // ========== INDIA AVAILABLE ==========
   {
     id: 'monster-original-green',
@@ -694,4 +695,36 @@ export const monsterProducts: MonsterProduct[] = [
     region: 'Global',
     aliases: ['Absolutely Zero', 'AZ Monster'],
   },
+];
+
+const canEditionsByProduct: Record<string, NonNullable<MonsterProduct['canEditions']>> = {
+  'monster-original-green': [
+    { name: 'Lando Norris special can artwork', year: 2024, region: 'United Kingdom', image: null },
+    { name: 'Valentino Rossi / VR46 special can artwork', year: null, region: 'Italy', image: null },
+  ],
+};
+
+const normalizedExistingProducts = existingMonsterProducts.map(product => ({
+  ...product,
+  productFamily: product.category,
+  regions: product.region === 'Global' ? ['Global'] : product.region.split(', '),
+  releaseYear: product.yearIntroduced,
+  discontinuedYear: null,
+  availabilityStatus: product.countryAvailability === 'India'
+    ? 'Previously tagged India-listed; current availability not independently verified'
+    : product.discontinued
+    ? 'Reported discontinued; status and year require source verification'
+    : 'International record; current market availability not independently verified',
+  editionName: product.limitedEdition ? product.name : null,
+  canDesign: null,
+  sourceUrls: product.referenceUrl ? [product.referenceUrl] : [],
+  verificationStatus: 'Unverified: existing entry requires product-level source confirmation',
+  historical: product.discontinued,
+  imageStatus: product.image ? 'available' as const : 'missing' as const,
+  canEditions: canEditionsByProduct[product.id] ?? [],
+}));
+
+export const monsterProducts: MonsterProduct[] = [
+  ...normalizedExistingProducts,
+  ...expandedMonsterProducts,
 ];

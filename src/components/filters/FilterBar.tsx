@@ -5,8 +5,8 @@ interface Props {
   onChange: (filters: FilterState) => void;
 }
 
-const categories = ['All', 'Original', 'Ultra', 'Juice', 'Java', 'Rehab', 'Reserve', 'Special / Limited Edition'];
-const availabilities = ['All', 'India', 'International', 'Discontinued'];
+const categories = ['All', 'Original', 'Ultra', 'Juice', 'Java', 'Rehab', 'Reserve', 'Special / Limited Edition', 'Nitro', 'Import', 'Mixxd', 'Ripper', 'Dragon Tea', 'Hydro', 'Muscle', 'Maxx', 'Super Cola', 'M3', 'Other'];
+const availabilities = ['All', 'India', 'International', 'Discontinued', 'Not marked discontinued', 'Historical', 'Limited Edition'];
 const collectionStatuses = ['All', 'Collected', 'Not Collected'];
 const sugarTypes = ['All', 'Sugar', 'Zero Sugar'];
 const sortOptions: { label: string; value: FilterState['sortBy'] }[] = [
