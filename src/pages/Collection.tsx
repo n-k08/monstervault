@@ -1,9 +1,9 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Plus, X, Search } from 'lucide-react';
-import { monsterProducts } from '../data/monsters';
 import { useCollection } from '../context/CollectionContext';
 import MonsterCard from '../components/collection/MonsterCard';
+import AddCustomFlavorModal from '../components/collection/AddCustomFlavorModal';
 import FilterBar from '../components/filters/FilterBar';
 import SearchInput from '../components/filters/SearchInput';
 import type { MonsterProduct, FilterState } from '../types/monster';
@@ -24,10 +24,12 @@ const defaultFilters: FilterState = {
 
 export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
   const [filters, setFilters] = useState<FilterState>(defaultFilters);
-  const { getItem } = useCollection();
+  const [isAddFlavorOpen, setIsAddFlavorOpen] = useState(false);
+  const { getItem, getAllProducts, addCustomProduct } = useCollection();
+  const allProducts = getAllProducts();
 
   const filtered = useMemo(() => {
-    let results = [...monsterProducts];
+    let results = [...allProducts];
 
     // Search
     if (filters.searchQuery.trim()) {
@@ -95,7 +97,7 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
     });
 
     return results;
-  }, [filters, getItem]);
+  }, [filters, getItem, allProducts]);
 
   const hasActiveFilters =
     filters.category !== 'All' ||
@@ -123,7 +125,15 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
           </p>
         </div>
 
-        {onOpenAddCan && (
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setIsAddFlavorOpen(true)}
+            className="self-start flex items-center gap-2 rounded-xl border border-[#39FF14]/30 px-4 py-2.5 text-xs font-black text-[#39FF14] transition hover:bg-[#39FF14]/10"
+          >
+            <Plus size={15} strokeWidth={3} />
+            <span>ADD MISSING FLAVOUR</span>
+          </button>
+          {onOpenAddCan && (
           <button
             onClick={onOpenAddCan}
             className="self-start sm:self-auto flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black text-black transition-all hover:scale-105 shadow-md shadow-[#39FF14]/20"
@@ -132,7 +142,8 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
             <Plus size={15} strokeWidth={3} />
             <span>LOG NEW CAN</span>
           </button>
-        )}
+          )}
+        </div>
       </motion.div>
 
       {/* Search Input */}
@@ -186,6 +197,14 @@ export default function Collection({ onOpenDetail, onOpenAddCan }: Props) {
           ))}
         </div>
       )}
+      <AddCustomFlavorModal
+        isOpen={isAddFlavorOpen}
+        onClose={() => setIsAddFlavorOpen(false)}
+        onSave={product => {
+          addCustomProduct(product);
+          setFilters(current => ({ ...current, searchQuery: product.name }));
+        }}
+      />
     </div>
   );
 }

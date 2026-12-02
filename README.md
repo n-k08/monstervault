@@ -1,3 +1,32 @@
+# Monster Vault
+
+Monster Vault is a React/Vite collection tracker. Without Supabase configuration it continues to work in browser-local mode. To create accounts and sync can quantities, collection dates, notes, ratings, can entries, and personal image data across devices:
+
+1. Create a Supabase project and enable email/password authentication.
+2. In the Supabase SQL Editor, run (or rerun) [`supabase/schema.sql`](./supabase/schema.sql). It safely adds the custom-products column to an existing setup. The table has row-level security so authenticated users can only access the row whose `user_id` matches their account.
+3. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the Supabase project’s API settings.
+4. Restart the Vite server, then choose **SIGN IN** in the app to create an account or sign in.
+5. Configure the Supabase Auth email confirmation and password recovery redirect URLs for your local/deployed site URL.
+
+Only the public anon/publishable key belongs in this frontend. Never place a Supabase service-role or secret key in `.env` or browser code. Existing local collection data and manually added flavours are merged into the first account used in that browser, then removed from shared legacy storage; signed-in browser caches are partitioned by Supabase user ID. Keep using the JSON export in Settings as an independent backup.
+
+If a cloud sync error is shown, the account-scoped browser copy remains available and the Account dialog offers a retry. Complete the Supabase setup before relying on cloud backups.
+
+## Catalogue research status
+
+The worldwide catalogue includes discovered candidates and a per-record verification status, plus missing-image indicators and the research audit in the Worldwide Vault. Official Monster regional pages were inaccessible to the research client (HTTP 403), so the application explicitly flags records for verification and does not claim the dataset is exhaustive. Colour-coded custom can visuals are placeholders, not product photographs.
+
+## Development
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run lint
+```
+
+---
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.

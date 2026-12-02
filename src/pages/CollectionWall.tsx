@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { LayoutGrid, List, Layers, Zap } from 'lucide-react';
-import { monsterProducts } from '../data/monsters';
 import { useCollection } from '../context/CollectionContext';
 import CollectionShelf from '../components/collection/CollectionShelf';
 import type { MonsterProduct } from '../types/monster';
@@ -14,14 +13,15 @@ interface Props {
 export default function CollectionWall({ onOpenDetail, onOpenAddCan }: Props) {
   const [viewMode, setViewMode] = useState<'grid' | 'compact' | 'shelf'>('shelf');
   const [filterMode, setFilterMode] = useState<'all' | 'collected'>('all');
-  const { getItem } = useCollection();
+  const { getItem, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
   const products = useMemo(() => {
     if (filterMode === 'collected') {
-      return monsterProducts.filter(p => getItem(p.id)?.isCollected);
+      return allProducts.filter(p => getItem(p.id)?.isCollected);
     }
-    return monsterProducts;
-  }, [filterMode, getItem]);
+    return allProducts;
+  }, [allProducts, filterMode, getItem]);
 
   const views = [
     { mode: 'shelf' as const, icon: Layers, label: 'Collector Shelf' },
@@ -77,7 +77,7 @@ export default function CollectionWall({ onOpenDetail, onOpenAddCan }: Props) {
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            All Vault Cans ({monsterProducts.length})
+            All Vault Cans ({allProducts.length})
           </button>
           <button
             onClick={() => setFilterMode('collected')}
@@ -87,7 +87,7 @@ export default function CollectionWall({ onOpenDetail, onOpenAddCan }: Props) {
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            My Collected Cans ({monsterProducts.filter(p => getItem(p.id)?.isCollected).length})
+            My Collected Cans ({allProducts.filter(p => getItem(p.id)?.isCollected).length})
           </button>
         </div>
 

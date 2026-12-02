@@ -20,42 +20,44 @@ export interface CollectionSummaryMetrics {
 }
 
 export function computeCollectionMetrics(
-  collection: Record<string, UserCollectionItem>
+  collection: Record<string, UserCollectionItem>,
+  products: MonsterProduct[] = monsterProducts
 ): CollectionSummaryMetrics {
   const collectedItems = Object.values(collection).filter(c => c.isCollected);
-  const totalFlavours = monsterProducts.length;
+  const productById = new Map(products.map(product => [product.id, product]));
+  const totalFlavours = products.length;
   const totalCollected = collectedItems.length;
   const totalCans = collectedItems.reduce((acc, cur) => acc + (cur.quantity || 1), 0);
   const completionPercentage = totalFlavours > 0 ? Math.round((totalCollected / totalFlavours) * 100) : 0;
 
-  const indiaProducts = monsterProducts.filter(p => p.countryAvailability === 'India');
+  const indiaProducts = products.filter(p => p.countryAvailability === 'India');
   const indiaCollected = collectedItems.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.countryAvailability === 'India';
   }).length;
   const indiaPercentage = indiaProducts.length > 0 ? Math.round((indiaCollected / indiaProducts.length) * 100) : 0;
 
-  const intlProducts = monsterProducts.filter(p => p.countryAvailability === 'International');
+  const intlProducts = products.filter(p => p.countryAvailability === 'International');
   const intlCollected = collectedItems.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.countryAvailability === 'International';
   }).length;
 
-  const limitedProducts = monsterProducts.filter(p => p.limitedEdition);
+  const limitedProducts = products.filter(p => p.limitedEdition);
   const limitedCollected = collectedItems.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.limitedEdition;
   }).length;
 
-  const discontinuedProducts = monsterProducts.filter(p => p.countryAvailability === 'Discontinued' || p.discontinued);
+  const discontinuedProducts = products.filter(p => p.countryAvailability === 'Discontinued' || p.discontinued);
   const discontinuedCollected = collectedItems.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.countryAvailability === 'Discontinued' || prod?.discontinued;
   }).length;
 
-  const zeroSugarProducts = monsterProducts.filter(p => p.sugarType === 'Zero Sugar');
+  const zeroSugarProducts = products.filter(p => p.sugarType === 'Zero Sugar');
   const zeroSugarCollected = collectedItems.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.sugarType === 'Zero Sugar';
   }).length;
 
@@ -86,15 +88,17 @@ export interface CategoryStat {
 }
 
 export function computeCategoryStats(
-  collection: Record<string, UserCollectionItem>
+  collection: Record<string, UserCollectionItem>,
+  products: MonsterProduct[] = monsterProducts
 ): CategoryStat[] {
-  const categories = ['Original', 'Ultra', 'Juice', 'Java', 'Rehab', 'Reserve', 'Special / Limited Edition'];
+  const categories = [...new Set(products.map(product => product.category))];
   const collectedItems = Object.values(collection).filter(c => c.isCollected);
+  const productById = new Map(products.map(product => [product.id, product]));
 
   return categories.map(cat => {
-    const total = monsterProducts.filter(p => p.category === cat).length;
+    const total = products.filter(p => p.category === cat).length;
     const collected = collectedItems.filter(c => {
-      const prod = monsterProducts.find(p => p.id === c.productId);
+      const prod = productById.get(c.productId);
       return prod?.category === cat;
     }).length;
 
@@ -109,9 +113,10 @@ export function computeCategoryStats(
 
 export function getRecentlyCollected(
   collection: Record<string, UserCollectionItem>,
-  limit: number = 6
+  limit: number = 6,
+  products: MonsterProduct[] = monsterProducts
 ): MonsterProduct[] {
-  return monsterProducts
+  return products
     .filter(p => collection[p.id]?.isCollected)
     .sort((a, b) => {
       const dateA = collection[a.id]?.collectionDate || '';

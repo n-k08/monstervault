@@ -8,12 +8,15 @@ import { generateJSONBackup, generateCSVExport, validateAndParseBackup, triggerD
 export default function Settings() {
   const {
     collection,
+    customProducts,
+    getAllProducts,
     oledMode,
     toggleOled,
     resetCollection,
     resetImages,
     importJSON,
   } = useCollection();
+  const allProducts = getAllProducts();
 
   const [toast, setToast] = useState<{ show: boolean; message: string; type: 'success' | 'error' | 'info' }>({
     show: false,
@@ -25,14 +28,14 @@ export default function Settings() {
   const importRef = useRef<HTMLInputElement>(null);
 
   const handleExportJSON = () => {
-    const jsonStr = generateJSONBackup(collection);
+    const jsonStr = generateJSONBackup(collection, customProducts);
     const filename = `monster-vault-backup-${new Date().toISOString().split('T')[0]}.json`;
     triggerDownload(jsonStr, filename, 'application/json');
     setToast({ show: true, message: 'Collection backup exported as JSON!', type: 'success' });
   };
 
   const handleExportCSV = () => {
-    const csvStr = generateCSVExport(collection);
+    const csvStr = generateCSVExport(collection, allProducts);
     const filename = `monster-vault-${new Date().toISOString().split('T')[0]}.csv`;
     triggerDownload(csvStr, filename, 'text/csv');
     setToast({ show: true, message: 'Collection exported as spreadsheet CSV!', type: 'success' });
@@ -45,7 +48,7 @@ export default function Settings() {
     reader.onload = () => {
       const parsed = validateAndParseBackup(reader.result as string);
       if (parsed) {
-        importJSON(JSON.stringify({ collection: parsed }));
+        importJSON(JSON.stringify(parsed));
         setToast({ show: true, message: 'Collection imported successfully!', type: 'success' });
       } else {
         setToast({ show: true, message: 'Invalid or corrupt backup file.', type: 'error' });

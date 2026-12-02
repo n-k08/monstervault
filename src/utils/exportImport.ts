@@ -1,4 +1,4 @@
-import type { UserCollectionItem } from '../types/monster';
+import type { MonsterProduct, UserCollectionItem } from '../types/monster';
 import { monsterProducts } from '../data/monsters';
 
 export interface ExportData {
@@ -7,20 +7,33 @@ export interface ExportData {
   exportDate: string;
   totalItems: number;
   collection: Record<string, UserCollectionItem>;
+  customProducts?: MonsterProduct[];
 }
 
-export function generateJSONBackup(collection: Record<string, UserCollectionItem>): string {
+export interface ParsedCollectionBackup {
+  collection: Record<string, UserCollectionItem>;
+  customProducts: MonsterProduct[];
+}
+
+export function generateJSONBackup(
+  collection: Record<string, UserCollectionItem>,
+  customProducts: MonsterProduct[] = []
+): string {
   const data: ExportData = {
     version: 1,
     appName: 'Monster Vault India',
     exportDate: new Date().toISOString(),
     totalItems: Object.values(collection).filter(c => c.isCollected).length,
     collection,
+    customProducts,
   };
   return JSON.stringify(data, null, 2);
 }
 
-export function generateCSVExport(collection: Record<string, UserCollectionItem>): string {
+export function generateCSVExport(
+  collection: Record<string, UserCollectionItem>,
+  products: MonsterProduct[] = monsterProducts
+): string {
   const headers = [
     'Product ID',
     'Flavor Name',
@@ -38,7 +51,7 @@ export function generateCSVExport(collection: Record<string, UserCollectionItem>
   const rows = Object.values(collection)
     .filter(c => c.isCollected)
     .map(c => {
-      const prod = monsterProducts.find(p => p.id === c.productId);
+      const prod = products.find(p => p.id === c.productId);
       const locations = c.canEntries?.map(e => e.location).filter(Boolean).join('; ') || '';
       return [
         c.productId,
@@ -58,7 +71,7 @@ export function generateCSVExport(collection: Record<string, UserCollectionItem>
   return [headers.join(','), ...rows].join('\n');
 }
 
-export function validateAndParseBackup(jsonString: string): Record<string, UserCollectionItem> | null {
+export function validateAndParseBackup(jsonString: string): ParsedCollectionBackup | null {
   try {
     const parsed = JSON.parse(jsonString);
     if (!parsed || typeof parsed !== 'object') return null;
@@ -83,7 +96,23 @@ export function validateAndParseBackup(jsonString: string): Record<string, UserC
         };
       }
     }
-    return validated;
+    const customProducts = Array.isArray(parsed.customProducts)
+      ? parsed.customProducts.filter((product: unknown): product is MonsterProduct =>
+          Boolean(
+            product &&
+            typeof product === 'object' &&
+            'id' in product &&
+            typeof product.id === 'string' &&
+            'name' in product &&
+            typeof product.name === 'string' &&
+            'category' in product &&
+            typeof product.category === 'string' &&
+            'flavorProfile' in product &&
+            typeof product.flavorProfile === 'string'
+          )
+        )
+      : [];
+    return { collection: validated, customProducts };
   } catch {
     return null;
   }

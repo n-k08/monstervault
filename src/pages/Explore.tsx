@@ -1,9 +1,10 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { Compass, Search } from 'lucide-react';
-import { monsterProducts } from '../data/monsters';
+import { Compass, Search, Plus } from 'lucide-react';
 import MonsterCard from '../components/collection/MonsterCard';
 import SearchInput from '../components/filters/SearchInput';
+import AddCustomFlavorModal from '../components/collection/AddCustomFlavorModal';
+import { useCollection } from '../context/CollectionContext';
 import type { MonsterProduct } from '../types/monster';
 
 interface Props {
@@ -13,13 +14,16 @@ interface Props {
 export default function Explore({ onOpenDetail }: Props) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [isAddFlavorOpen, setIsAddFlavorOpen] = useState(false);
+  const { getAllProducts, addCustomProduct } = useCollection();
+  const allProducts = getAllProducts();
   const categories = useMemo(
-    () => ['All', ...new Set(monsterProducts.map(product => product.category))],
-    []
+    () => ['All', ...new Set(allProducts.map(product => product.category))],
+    [allProducts]
   );
 
   const filtered = useMemo(() => {
-    let results = [...monsterProducts];
+    let results = [...allProducts];
     if (search.trim()) {
       const q = search.toLowerCase();
       results = results.filter(
@@ -35,7 +39,7 @@ export default function Explore({ onOpenDetail }: Props) {
       results = results.filter(p => p.category === selectedCategory);
     }
     return results;
-  }, [search, selectedCategory]);
+  }, [allProducts, search, selectedCategory]);
 
   return (
     <div className="space-y-6 pb-10">
@@ -53,13 +57,28 @@ export default function Explore({ onOpenDetail }: Props) {
       {/* Search Input */}
       <SearchInput value={search} onChange={setSearch} />
 
+      <section className="flex flex-col gap-3 rounded-2xl border border-[#39FF14]/20 bg-[#39FF14]/[0.035] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-sm font-black text-white">CAN’T FIND A FLAVOUR?</h2>
+          <p className="mt-1 text-[11px] text-gray-400">
+            Add a personal catalogue entry, such as Mariposa. User-added details stay marked unverified.
+          </p>
+        </div>
+        <button
+          onClick={() => setIsAddFlavorOpen(true)}
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#39FF14] px-4 py-2.5 text-xs font-black text-black transition hover:brightness-110"
+        >
+          <Plus size={15} strokeWidth={3} /> ADD MISSING FLAVOUR
+        </button>
+      </section>
+
       {/* Category Pills with Counts */}
       <div className="flex gap-2 flex-wrap">
         {categories.map(cat => {
           const count =
             cat === 'All'
-              ? monsterProducts.length
-              : monsterProducts.filter(p => p.category === cat).length;
+              ? allProducts.length
+              : allProducts.filter(p => p.category === cat).length;
           const isActive = selectedCategory === cat;
 
           return (
@@ -106,6 +125,15 @@ export default function Explore({ onOpenDetail }: Props) {
           ))}
         </div>
       )}
+      <AddCustomFlavorModal
+        isOpen={isAddFlavorOpen}
+        onClose={() => setIsAddFlavorOpen(false)}
+        onSave={product => {
+          addCustomProduct(product);
+          setSelectedCategory('All');
+          setSearch(product.name);
+        }}
+      />
     </div>
   );
 }

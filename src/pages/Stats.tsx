@@ -7,10 +7,11 @@ import CategoryBreakdown from '../components/stats/CategoryBreakdown';
 import TimelineChart from '../components/stats/TimelineChart';
 
 export default function Stats() {
-  const { collection } = useCollection();
+  const { collection, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
-  const metrics = useMemo(() => computeCollectionMetrics(collection), [collection]);
-  const categoryStats = useMemo(() => computeCategoryStats(collection), [collection]);
+  const metrics = useMemo(() => computeCollectionMetrics(collection, allProducts), [allProducts, collection]);
+  const categoryStats = useMemo(() => computeCategoryStats(collection, allProducts), [allProducts, collection]);
 
   const timelineEntries = useMemo(() => {
     const timeline: Record<string, number> = {};

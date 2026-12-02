@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Globe, Clock, Sparkles } from 'lucide-react';
-import { monsterProducts } from '../data/monsters';
 import { catalogueAudit } from '../data/catalogueAudit';
 import MonsterCard from '../components/collection/MonsterCard';
+import { useCollection } from '../context/CollectionContext';
 import type { MonsterProduct } from '../types/monster';
 
 interface Props {
@@ -12,13 +12,15 @@ interface Props {
 
 export default function Worldwide({ onOpenDetail }: Props) {
   const [filter, setFilter] = useState<'all' | 'current' | 'discontinued' | 'historical' | 'limited'>('all');
+  const { getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
-  const discontinued = monsterProducts.filter(
+  const discontinued = allProducts.filter(
     p => p.countryAvailability === 'Discontinued' || p.discontinued
   );
-  const current = monsterProducts.filter(p => !p.discontinued);
-  const historical = monsterProducts.filter(p => p.historical);
-  const limited = monsterProducts.filter(p => p.limitedEdition);
+  const current = allProducts.filter(p => !p.discontinued);
+  const historical = allProducts.filter(p => p.historical);
+  const limited = allProducts.filter(p => p.limitedEdition);
 
   const displayList = filter === 'current'
     ? current
@@ -28,7 +30,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
     ? historical
     : filter === 'limited'
     ? limited
-    : monsterProducts;
+    : allProducts;
 
   return (
     <div className="space-y-8 pb-10">
@@ -64,7 +66,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
         <div>
           <h2 className="text-sm font-black text-white">CATALOGUE AUDIT</h2>
           <p className="text-[11px] text-gray-400 mt-1">
-            IDs represent product/flavour records; artwork-only variants are attached as can editions.
+            Counts below cover the discovery catalogue only; personal flavours are shown in the list but not counted here.
             Entries are not claimed exhaustive, and research candidates remain visibly unverified.
           </p>
         </div>
@@ -125,7 +127,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
                 : 'text-gray-400 hover:text-white'
             }`}
           >
-            All Worldwide ({monsterProducts.length})
+            All Worldwide ({allProducts.length})
           </button>
           <button
             onClick={() => setFilter('current')}

@@ -16,10 +16,11 @@ interface Props {
 }
 
 export default function Dashboard({ onNavigate, onOpenDetail, onOpenAddCan }: Props) {
-  const { collection, getUncollectedProducts } = useCollection();
+  const { collection, getUncollectedProducts, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
-  const metrics = useMemo(() => computeCollectionMetrics(collection), [collection]);
-  const recentCollected = useMemo(() => getRecentlyCollected(collection, 6), [collection]);
+  const metrics = useMemo(() => computeCollectionMetrics(collection, allProducts), [allProducts, collection]);
+  const recentCollected = useMemo(() => getRecentlyCollected(collection, 6, allProducts), [allProducts, collection]);
   const nextToCollect = useMemo(() => getUncollectedProducts().slice(0, 8), [getUncollectedProducts]);
 
   return (

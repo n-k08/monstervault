@@ -1,7 +1,6 @@
 import { useState, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Search, Calendar, MapPin, Upload, Star, CheckCircle, Sparkles } from 'lucide-react';
-import { monsterProducts } from '../../data/monsters';
 import { useCollection } from '../../context/CollectionContext';
 import MonsterCanVisual from './MonsterCanVisual';
 import { compressImage } from '../../hooks/useImageStorage';
@@ -15,11 +14,12 @@ interface Props {
 }
 
 export default function AddCanModal({ isOpen, onClose, preselectedProduct }: Props) {
-  const { markCollected, addDuplicate, updateRating, updateNotes, updatePersonalImage, getItem } = useCollection();
+  const { markCollected, addDuplicate, updateRating, updateNotes, updatePersonalImage, getItem, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
   const [search, setSearch] = useState('');
   const [chosenProduct, setChosenProduct] = useState<MonsterProduct | null>(null);
-  const selectedProduct = chosenProduct || preselectedProduct || monsterProducts[0] || null;
+  const selectedProduct = chosenProduct || preselectedProduct || allProducts[0] || null;
   const [collectedDate, setCollectedDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [location, setLocation] = useState('');
   const [rating, setRating] = useState<number>(5);
@@ -29,14 +29,15 @@ export default function AddCanModal({ isOpen, onClose, preselectedProduct }: Pro
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const filteredProducts = useMemo(() => {
-    if (!search.trim()) return monsterProducts.slice(0, 15);
+    if (!search.trim()) return allProducts.slice(0, 15);
     const q = search.toLowerCase();
-    return monsterProducts.filter(p =>
+    return allProducts.filter(p =>
       p.name.toLowerCase().includes(q) ||
       p.category.toLowerCase().includes(q) ||
-      p.flavorProfile.toLowerCase().includes(q)
+      p.flavorProfile.toLowerCase().includes(q) ||
+      p.aliases.some(alias => alias.toLowerCase().includes(q))
     ).slice(0, 15);
-  }, [search]);
+  }, [search, allProducts]);
 
   if (!isOpen) return null;
 

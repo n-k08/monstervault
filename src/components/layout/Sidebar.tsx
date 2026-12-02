@@ -1,6 +1,5 @@
 import { Home, Grid3X3, Compass, Flag, Globe, BarChart3, Trophy, Settings, Zap } from 'lucide-react';
 import { useCollection } from '../../context/CollectionContext';
-import { monsterProducts } from '../../data/monsters';
 
 interface Props {
   currentPage: string;
@@ -8,11 +7,12 @@ interface Props {
 }
 
 export default function Sidebar({ currentPage, onNavigate }: Props) {
-  const { getTotalCollected, achievements, getItem } = useCollection();
+  const { getTotalCollected, achievements, getItem, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
 
   const totalCollected = getTotalCollected();
-  const totalProducts = monsterProducts.length;
-  const indiaProducts = monsterProducts.filter(p => p.countryAvailability === 'India');
+  const totalProducts = allProducts.length;
+  const indiaProducts = allProducts.filter(p => p.countryAvailability === 'India');
   const indiaCollected = indiaProducts.filter(p => getItem(p.id)?.isCollected).length;
   const unlockedAchievements = achievements.filter(a => a.unlocked).length;
 

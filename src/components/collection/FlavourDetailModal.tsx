@@ -131,7 +131,10 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
 
               <div className="flex-1 min-w-0 text-center sm:text-left">
                 <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-2">
-                  <Badge label={product.countryAvailability} variant={getBadgeVariant()} />
+                  <Badge
+                    label={product.verificationStatus?.startsWith('User-added') ? 'User Added' : product.countryAvailability}
+                    variant={getBadgeVariant()}
+                  />
                   {product.sugarType === 'Zero Sugar' && (
                     <Badge label="Zero Sugar" variant="zero-sugar" />
                   )}

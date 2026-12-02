@@ -1,43 +1,47 @@
-import type { Achievement, UserCollectionItem } from '../types/monster';
+import type { Achievement, MonsterProduct, UserCollectionItem } from '../types/monster';
 import { monsterProducts } from '../data/monsters';
 import { achievementDefinitions } from '../data/achievements';
 
-export function evaluateAchievements(collection: Record<string, UserCollectionItem>): Achievement[] {
+export function evaluateAchievements(
+  collection: Record<string, UserCollectionItem>,
+  products: MonsterProduct[] = monsterProducts
+): Achievement[] {
   const collected = Object.values(collection).filter(c => c.isCollected);
   const uniqueCount = collected.length;
   const totalCans = collected.reduce((sum, c) => sum + (c.quantity || 1), 0);
+  const productById = new Map(products.map(product => [product.id, product]));
 
   const getCollectedByCategory = (cat: string) => {
     return collected.filter(c => {
-      const prod = monsterProducts.find(p => p.id === c.productId);
+      const prod = productById.get(c.productId);
       return prod?.category === cat;
     }).length;
   };
 
   const getCollectedBySugar = (st: string) => {
     return collected.filter(c => {
-      const prod = monsterProducts.find(p => p.id === c.productId);
+      const prod = productById.get(c.productId);
       return prod?.sugarType === st;
     }).length;
   };
 
   const getCollectedByAvailability = (avail: string) => {
     return collected.filter(c => {
-      const prod = monsterProducts.find(p => p.id === c.productId);
+      const prod = productById.get(c.productId);
       return prod?.countryAvailability === avail;
     }).length;
   };
 
-  const indiaProducts = monsterProducts.filter(p => p.countryAvailability === 'India');
+  const indiaProducts = products.filter(p => p.countryAvailability === 'India');
   const indiaCollected = getCollectedByAvailability('India');
 
   const limitedCollected = collected.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.limitedEdition || prod?.category === 'Special / Limited Edition';
   }).length;
 
   const discontinuedCollected = collected.filter(c => {
-    const prod = monsterProducts.find(p => p.id === c.productId);
+    const prod = productById.get(c.productId);
     return prod?.discontinued || prod?.countryAvailability === 'Discontinued';
   }).length;
 
@@ -81,7 +85,7 @@ export function evaluateAchievements(collection: Record<string, UserCollectionIt
         progress = indiaCollected;
         break;
       case 'completionist':
-        required = monsterProducts.length;
+        required = products.length;
         progress = uniqueCount;
         break;
       default:

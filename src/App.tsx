@@ -5,6 +5,7 @@ import Header from './components/layout/Header';
 import MobileNav from './components/layout/MobileNav';
 import FlavourDetailModal from './components/collection/FlavourDetailModal';
 import AddCanModal from './components/collection/AddCanModal';
+import AccountModal from './components/account/AccountModal';
 import Dashboard from './pages/Dashboard';
 import Collection from './pages/Collection';
 import Explore from './pages/Explore';
@@ -20,6 +21,7 @@ export default function App() {
   const [page, setPage] = useState('/');
   const [selectedProduct, setSelectedProduct] = useState<MonsterProduct | null>(null);
   const [isAddCanOpen, setIsAddCanOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
 
   const openDetail = (p: MonsterProduct) => setSelectedProduct(p);
   const closeDetail = () => setSelectedProduct(null);
@@ -89,6 +91,7 @@ export default function App() {
           currentPage={page}
           onNavigate={setPage}
           onOpenAddCan={openAddCan}
+          onOpenAccount={() => setIsAccountOpen(true)}
         />
 
         {/* Dynamic Page Content */}
@@ -119,6 +122,7 @@ export default function App() {
         isOpen={isAddCanOpen}
         onClose={closeAddCan}
       />
+      {isAccountOpen && <AccountModal onClose={() => setIsAccountOpen(false)} />}
     </div>
   );
 }

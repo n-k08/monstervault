@@ -26,6 +26,7 @@ export default function MonsterCard({ product, onClick, index = 0 }: Props) {
   };
 
   const getBadgeLabel = () => {
+    if (product.verificationStatus?.startsWith('User-added')) return 'User Added';
     if (product.discontinued) return 'Discontinued';
     if (product.limitedEdition) return 'Limited';
     if (product.countryAvailability === 'India') return 'India Official';

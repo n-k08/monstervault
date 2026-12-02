@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Plus, Moon, Sun, Menu, X, Flag, Compass, Grid3X3, Home, Globe, Zap, BarChart3, Trophy, Settings } from 'lucide-react';
+import { Plus, Moon, Sun, Menu, X, Flag, Compass, Grid3X3, Home, Globe, Zap, BarChart3, Trophy, Settings, UserRound } from 'lucide-react';
 import { useCollection } from '../../context/CollectionContext';
-import { monsterProducts } from '../../data/monsters';
+import { useAuth } from '../../context/AuthContext';
 
 interface Props {
   currentPage: string;
   onNavigate: (path: string) => void;
   onOpenAddCan: () => void;
+  onOpenAccount: () => void;
 }
 
 const navItems = [
@@ -21,15 +22,17 @@ const navItems = [
   { label: 'Settings', icon: Settings, path: '/settings' },
 ];
 
-export default function Header({ currentPage, onNavigate, onOpenAddCan }: Props) {
-  const { oledMode, toggleOled, getTotalCollected, getItem } = useCollection();
+export default function Header({ currentPage, onNavigate, onOpenAddCan, onOpenAccount }: Props) {
+  const { oledMode, toggleOled, getTotalCollected, getItem, getAllProducts } = useCollection();
+  const allProducts = getAllProducts();
+  const { user, configured } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const totalFlavours = monsterProducts.length;
+  const totalFlavours = allProducts.length;
   const totalCollected = getTotalCollected();
   const overallPct = totalFlavours > 0 ? Math.round((totalCollected / totalFlavours) * 100) : 0;
 
-  const indiaProducts = monsterProducts.filter(p => p.countryAvailability === 'India');
+  const indiaProducts = allProducts.filter(p => p.countryAvailability === 'India');
   const indiaCollected = indiaProducts.filter(p => getItem(p.id)?.isCollected).length;
 
   const handleNav = (path: string) => {
@@ -104,6 +107,15 @@ export default function Header({ currentPage, onNavigate, onOpenAddCan }: Props)
               {oledMode ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
+            <button
+              onClick={onOpenAccount}
+              className="flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-2.5 py-2 text-[10px] font-bold text-gray-300 transition hover:border-[#39FF14]/30 hover:text-white sm:px-3"
+              title={user ? `Account: ${user.email}` : configured ? 'Sign in to sync your collection' : 'Set up account sync'}
+            >
+              <UserRound size={15} className={user ? 'text-[#39FF14]' : ''} />
+              <span className="hidden sm:inline">{user ? 'ACCOUNT' : 'SIGN IN'}</span>
+            </button>
+
             {/* Primary Action: + Log Can */}
             <button
               onClick={onOpenAddCan}
@@ -167,6 +179,16 @@ export default function Header({ currentPage, onNavigate, onOpenAddCan }: Props)
                   </button>
                 );
               })}
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenAccount();
+                }}
+                className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-gray-300 hover:text-white hover:bg-white/[0.04]"
+              >
+                <UserRound size={16} />
+                {user ? `Account · ${user.email}` : 'Account / Sign in'}
+              </button>
             </nav>
 
             {/* Drawer Footer */}
