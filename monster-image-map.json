@@ -1,0 +1,1401 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T12:16:31.870814+00:00",
+  "sourceManifest": "unmatched-images.csv",
+  "existingMappingsPreserved": true,
+  "existingMappingCount": 138,
+  "newMatchCount": 7,
+  "productImages": {
+    "monster-csv-172": {
+      "primary": {
+        "originalFilename": "02e3f192-c8ac-484e-a871-ec50f9caca05-361.png",
+        "assignedImagePath": "/images/monsters/monster-csv-172.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-130": {
+      "primary": {
+        "originalFilename": "0610c77c-bfd9-4c49-b595-366df1aa0cf5-295.png",
+        "assignedImagePath": "/images/monsters/monster-csv-130.webp",
+        "confidenceScore": 89,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-mean-bean": {
+      "primary": {
+        "originalFilename": "07772731-1da6-4c2f-a3a9-d3f9a63a6c0d-308.png",
+        "assignedImagePath": "/images/monsters/monster-java-mean-bean.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-super-fuel-mean-green": {
+      "primary": {
+        "originalFilename": "07be4c87-3158-456b-8970-fb879be75b75-410.png",
+        "assignedImagePath": "/images/monsters/monster-super-fuel-mean-green.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-valentino-rossi-vr46": {
+      "primary": {
+        "originalFilename": "07dc52c1-4c83-4a9d-b383-e633931b737b-291.png",
+        "assignedImagePath": "/images/monsters/monster-valentino-rossi-vr46.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-144": {
+      "primary": {
+        "originalFilename": "086ac812-1dcf-4d1a-ac69-55170b7b8649-372.png",
+        "assignedImagePath": "/images/monsters/monster-csv-144.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ubermonster": {
+      "primary": {
+        "originalFilename": "08c2746d-0d91-48d7-b4a8-9700d15e1baa-263.png",
+        "assignedImagePath": "/images/monsters/monster-ubermonster.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-maxx-eclipse": {
+      "primary": {
+        "originalFilename": "08e4ac91-c483-402a-a23c-520698324585-417.png",
+        "assignedImagePath": "/images/monsters/monster-maxx-eclipse.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-watermelon": {
+      "primary": {
+        "originalFilename": "09dd639f-1a78-49fb-bd25-4ef8242529a5-345.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-watermelon.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-301": {
+      "primary": {
+        "originalFilename": "0a0a3327-cfc2-4b09-826e-395bfcff5729-424.png",
+        "assignedImagePath": "/images/monsters/monster-csv-301.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-green-tea": {
+      "primary": {
+        "originalFilename": "0b009bb2-230e-4f67-87f8-310ca710736a-335.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-green-tea.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-174": {
+      "primary": {
+        "originalFilename": "0bca5993-54d9-4923-8c2c-2340dff7f2c1-360.png",
+        "assignedImagePath": "/images/monsters/monster-csv-174.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-punk-punch": {
+      "primary": {
+        "originalFilename": "0cf593ee-0017-42b3-820a-5216bb7586a8-276.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-punk-punch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-cuba-lima": {
+      "primary": {
+        "originalFilename": "0cf77915-322b-4373-acb5-acd74bd0e1d7-246.png",
+        "assignedImagePath": "/images/monsters/monster-cuba-lima.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-rosa": {
+      "primary": {
+        "originalFilename": "0d6bb757-e895-4cca-9a88-fde2e2536f5e-279.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-rosa.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-maxx-solaris": {
+      "primary": {
+        "originalFilename": "0ec6f066-0d45-4427-94aa-ccae28434a5e-420.png",
+        "assignedImagePath": "/images/monsters/monster-maxx-solaris.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-red": {
+      "primary": {
+        "originalFilename": "107fb177-39fe-415c-9555-6296034dd254-277.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-red.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-fantasy-ruby-red": {
+      "primary": {
+        "originalFilename": "10e4cfce-d721-4bd2-8e08-84363f28ee98-271.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-fantasy-ruby-red.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-182": {
+      "primary": {
+        "originalFilename": "11304602-e586-459d-b0ff-b80d5d40c4f8-256.png",
+        "assignedImagePath": "/images/monsters/monster-csv-182.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-peachy-keen": {
+      "primary": {
+        "originalFilename": "14e18fdc-885c-43f7-898f-09793d0713ab-275.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-peachy-keen.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-nitro-cosmic-peach": {
+      "primary": {
+        "originalFilename": "1781d023-d06a-44b0-8006-62d6dbee9955-323.png",
+        "assignedImagePath": "/images/monsters/monster-nitro-cosmic-peach.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-bad-apple": {
+      "primary": {
+        "originalFilename": "19478ee1-b3d8-450a-9360-ab8418537968-227.png",
+        "assignedImagePath": "/images/monsters/monster-juice-bad-apple.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-ripper": {
+      "primary": {
+        "originalFilename": "1b0d5fd1-b251-491e-b24a-d6e6dbabbe70-238.png",
+        "assignedImagePath": "/images/monsters/monster-juice-ripper.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-blue": {
+      "primary": {
+        "originalFilename": "20b0a849-b24b-4837-8d9a-37f521a42cc5-267.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-blue.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-mango-loco": {
+      "primary": {
+        "originalFilename": "23e6f02a-cd1a-4c73-8b10-afa63b936830-230.png",
+        "assignedImagePath": "/images/monsters/monster-mango-loco.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-nitrous-anti-gravity": {
+      "primary": {
+        "originalFilename": "25b6e4cb-575d-454f-b402-eef9b61fc373-387.png",
+        "assignedImagePath": "/images/monsters/monster-nitrous-anti-gravity.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-strawberry-dreams": {
+      "primary": {
+        "originalFilename": "26cc6d69-915a-430b-b857-ad3494be8b87-280.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-strawberry-dreams.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-60": {
+      "primary": {
+        "originalFilename": "29dd766c-3ec1-40db-98fd-db00fe427eaa-241.png",
+        "assignedImagePath": "/images/monsters/monster-csv-60.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-109": {
+      "primary": {
+        "originalFilename": "2c745b5f-01de-48f7-9a44-aefa19a4aabb-401.png",
+        "assignedImagePath": "/images/monsters/monster-csv-109.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-muscle-banana-cream": {
+      "primary": {
+        "originalFilename": "2ec71b45-b752-4e28-ace2-e6340d7a54b9-426.png",
+        "assignedImagePath": "/images/monsters/monster-muscle-banana-cream.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-164": {
+      "primary": {
+        "originalFilename": "compressed-213.webp",
+        "assignedImagePath": "/images/monsters/monster-csv-164.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "33a9d892-00c8-4a52-baee-61edc3393739-434.png",
+          "assignedImagePath": "/images/monsters/monster-csv-164--alt-1.webp",
+          "confidenceScore": 95,
+          "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+        }
+      ]
+    },
+    "monster-juice-reserve-orange-dreamsicle": {
+      "primary": {
+        "originalFilename": "33ad5167-f6b3-4f8d-9503-50a17e0ff807-326.png",
+        "assignedImagePath": "/images/monsters/monster-juice-reserve-orange-dreamsicle.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-blue-ice": {
+      "primary": {
+        "originalFilename": "347191a0-feaa-4bda-a6c7-c195dd4756ec-393.png",
+        "assignedImagePath": "/images/monsters/monster-hydro-blue-ice.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "75ffc349-2c0c-44f8-8e74-35a335c58567.png",
+          "assignedImagePath": null,
+          "confidenceScore": 95,
+          "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+        }
+      ]
+    },
+    "monster-dragon-tea-green": {
+      "primary": {
+        "originalFilename": "367f3221-1186-4dc7-a3bc-093695906ea6-380.png",
+        "assignedImagePath": "/images/monsters/monster-dragon-tea-green.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-purple-passion": {
+      "primary": {
+        "originalFilename": "3dacddeb-3ad7-4a52-92b2-3c30c5858682-396.png",
+        "assignedImagePath": "/images/monsters/monster-hydro-purple-passion.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "dd25c670-8e03-4794-b106-0d6fb11d04d0.png",
+          "assignedImagePath": null,
+          "confidenceScore": 95,
+          "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+        }
+      ]
+    },
+    "monster-csv-141": {
+      "primary": {
+        "originalFilename": "3e89cc0c-c3c3-4071-83f6-d9e3d8caf66a-371.png",
+        "assignedImagePath": "/images/monsters/monster-csv-141.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-mean-green": {
+      "primary": {
+        "originalFilename": "3f5b5cd9-84e2-4527-85c9-487401d844d1-395.png",
+        "assignedImagePath": "/images/monsters/monster-hydro-mean-green.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-tea-lemonade": {
+      "primary": {
+        "originalFilename": "3fe87015-c5b7-439c-a80b-2117a57fb3fb-343.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-tea-lemonade.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-white-dragon-tea": {
+      "primary": {
+        "originalFilename": "41dacb10-ba01-43e2-a56a-7fd157fd5ff1-346.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-white-dragon-tea.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-wild-passion": {
+      "primary": {
+        "originalFilename": "42107850-a399-41cd-bf73-ed9050bf5474-285.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-wild-passion.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-mad-dog": {
+      "primary": {
+        "originalFilename": "430bc2a8-1cb1-41ea-86a9-be46542a8df4-236.png",
+        "assignedImagePath": "/images/monsters/monster-juice-mad-dog.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-paradise": {
+      "primary": {
+        "originalFilename": "4412ba3a-40e4-4e4a-8ae9-fa425e3aed7d-274.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-paradise.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-muscle-strawberry": {
+      "primary": {
+        "originalFilename": "44c73fb7-4022-4bb9-90ac-d02911c1ce0c-430.png",
+        "assignedImagePath": "/images/monsters/monster-muscle-strawberry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-cold-brew-latte": {
+      "primary": {
+        "originalFilename": "45698976-ad37-4d49-bf5e-0df156153282-298.png",
+        "assignedImagePath": "/images/monsters/monster-java-cold-brew-latte.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-salted-caramel": {
+      "primary": {
+        "originalFilename": "7251d8ab-4293-40b5-9a1d-75482f575f4c-313.png",
+        "assignedImagePath": "/images/monsters/monster-java-salted-caramel.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "45adca92-aa6b-46e4-8ba7-d2ff89c69c81-370.png",
+          "assignedImagePath": "/images/monsters/monster-java-salted-caramel--alt-2.webp",
+          "confidenceScore": 95,
+          "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+        },
+        {
+          "originalFilename": "af3d8396-fec9-4444-988c-15970199fd55-367.png",
+          "assignedImagePath": "/images/monsters/monster-java-salted-caramel--alt-1.webp",
+          "confidenceScore": 95,
+          "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+        }
+      ]
+    },
+    "monster-csv-119": {
+      "primary": {
+        "originalFilename": "4716e821-1150-424d-8bd5-9245c3279a17-296.png",
+        "assignedImagePath": "/images/monsters/monster-csv-119.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-171": {
+      "primary": {
+        "originalFilename": "477d9940-9066-4e33-9e8c-fce8c8f4ac73-357.png",
+        "assignedImagePath": "/images/monsters/monster-csv-171.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-131": {
+      "primary": {
+        "originalFilename": "47ea5e65-f04a-4817-ad57-cddc7a7162d6-301.png",
+        "assignedImagePath": "/images/monsters/monster-csv-131.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-reserve-kiwi-strawberry": {
+      "primary": {
+        "originalFilename": "4aefa5da-c6df-41b9-9d1d-b6cb3062ef06-325.png",
+        "assignedImagePath": "/images/monsters/monster-juice-reserve-kiwi-strawberry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-triple-shot-french-vanilla": {
+      "primary": {
+        "originalFilename": "4eafb33d-09a4-4b41-9264-c07df094365f-316.png",
+        "assignedImagePath": "/images/monsters/monster-java-triple-shot-french-vanilla.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-lewis-hamilton-zero-sugar": {
+      "primary": {
+        "originalFilename": "4fadfca3-3cce-4e73-a945-98f45b3fb7c0-290.png",
+        "assignedImagePath": "/images/monsters/monster-lewis-hamilton-zero-sugar.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-black": {
+      "primary": {
+        "originalFilename": "5241e748-8c2d-4451-8d58-1767f8de9a85-266.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-black.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-86": {
+      "primary": {
+        "originalFilename": "5281290d-755a-41bd-b015-9b7e4dc7ecf1-338.png",
+        "assignedImagePath": "/images/monsters/monster-csv-86.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-19": {
+      "primary": {
+        "originalFilename": "53c01880-0924-4976-a51c-992256c75416-422.png",
+        "assignedImagePath": "/images/monsters/monster-csv-19.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-papillon-monarch": {
+      "primary": {
+        "originalFilename": "55667f46-ac91-4fa8-9390-0cc4daf8467f-232.png",
+        "assignedImagePath": "/images/monsters/monster-juice-papillon-monarch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-chai-hai": {
+      "primary": {
+        "originalFilename": "5620623b-85b0-4274-927e-921f7f7294ed-297.png",
+        "assignedImagePath": "/images/monsters/monster-java-chai-hai.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-reserve-peaches-creme": {
+      "primary": {
+        "originalFilename": "5bf0f369-96b2-4d88-9faa-06ca1ffaa7b0-327.png",
+        "assignedImagePath": "/images/monsters/monster-juice-reserve-peaches-creme.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-aussie-lemonade": {
+      "primary": {
+        "originalFilename": "5e6aecfe-189e-41c0-9a9b-287859de6ea7-226.png",
+        "assignedImagePath": "/images/monsters/monster-aussie-lemonade.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-173": {
+      "primary": {
+        "originalFilename": "631b0244-891a-4a53-a868-77c42e3fffea-358.png",
+        "assignedImagePath": "/images/monsters/monster-csv-173.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-nitrous-killer-b": {
+      "primary": {
+        "originalFilename": "63dc0331-86ac-4194-8052-81d6ca6615d6-388.png",
+        "assignedImagePath": "/images/monsters/monster-nitrous-killer-b.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-mixxd-punch": {
+      "primary": {
+        "originalFilename": "64cef9d5-3b59-4fe5-936b-dd861d12ba7a-231.png",
+        "assignedImagePath": "/images/monsters/monster-juice-mixxd-punch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-muscle-vanilla": {
+      "primary": {
+        "originalFilename": "6673a940-515c-4867-ab76-ba8fd37241c4-431.png",
+        "assignedImagePath": "/images/monsters/monster-muscle-vanilla.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-m80": {
+      "primary": {
+        "originalFilename": "6b1abdf4-38d3-4abb-9fd5-55cdd9d2d45e-255.png",
+        "assignedImagePath": "/images/monsters/monster-juice-m80.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-loca-moca": {
+      "primary": {
+        "originalFilename": "6bd41f59-23b7-4c40-a392-739343b7511a-307.png",
+        "assignedImagePath": "/images/monsters/monster-java-loca-moca.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-vice-guava": {
+      "primary": {
+        "originalFilename": "6bd80ed7-277a-474b-81f2-972c1796ac93-282.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-vice-guava.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-93": {
+      "primary": {
+        "originalFilename": "6d0198df-87fe-496b-bf1c-234a7c2fdb2c-347.png",
+        "assignedImagePath": "/images/monsters/monster-csv-93.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-reserve-white-pineapple": {
+      "primary": {
+        "originalFilename": "6fe56899-36c1-4fb1-b754-837bcd22c309-329.png",
+        "assignedImagePath": "/images/monsters/monster-reserve-white-pineapple.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-export": {
+      "primary": {
+        "originalFilename": "71ebde78-8bff-4b1b-941b-995e2a23426a-248.png",
+        "assignedImagePath": "/images/monsters/monster-export.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-nitro-super-dry": {
+      "primary": {
+        "originalFilename": "7583330e-530c-4f82-9f1f-8db9ed9506a6-324.png",
+        "assignedImagePath": "/images/monsters/monster-nitro-super-dry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-khaotic": {
+      "primary": {
+        "originalFilename": "76d745df-d401-4133-9091-75e93c7cd49b-229.png",
+        "assignedImagePath": "/images/monsters/monster-khaotic.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-cold-brew-sweet-black": {
+      "primary": {
+        "originalFilename": "76fc2da4-4c24-4065-8f21-3e208b67b0b9-299.png",
+        "assignedImagePath": "/images/monsters/monster-java-cold-brew-sweet-black.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-fiesta-mango": {
+      "primary": {
+        "originalFilename": "772d810a-9e57-485d-b9c9-210864b75662-272.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-fiesta-mango.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-original-green": {
+      "primary": {
+        "originalFilename": "f88ce8ae-6ec3-46c5-b2ec-fc1948737c33-261.png",
+        "assignedImagePath": "/images/monsters/monster-original-green.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "77b8e613-0bec-4fd6-90a9-3dd2761ce61f-440.png",
+          "assignedImagePath": "/images/monsters/monster-original-green--alt-1.webp",
+          "confidenceScore": 95,
+          "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+        }
+      ]
+    },
+    "monster-ultra-watermelon": {
+      "primary": {
+        "originalFilename": "79c3a9e9-a461-43d7-86e1-8f03d8d5cad7-284.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-watermelon.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-pacific-punch": {
+      "primary": {
+        "originalFilename": "7c14bdf1-8e86-409f-a64a-42352dc3a41e-233.png",
+        "assignedImagePath": "/images/monsters/monster-pacific-punch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-reserve-watermelon": {
+      "primary": {
+        "originalFilename": "7c2d7f58-0627-4885-b433-d5a7d26a72e6-328.png",
+        "assignedImagePath": "/images/monsters/monster-reserve-watermelon.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-kona-blend": {
+      "primary": {
+        "originalFilename": "7cfca0ff-d5c7-42e5-926a-dda9bf7006cd-304.png",
+        "assignedImagePath": "/images/monsters/monster-java-kona-blend.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-dragon-tea-white": {
+      "primary": {
+        "originalFilename": "7f32efa9-e2e9-45af-adc6-2cdc757228ae-381.png",
+        "assignedImagePath": "/images/monsters/monster-dragon-tea-white.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-zero-sugar-original": {
+      "primary": {
+        "originalFilename": "80525891-e829-431b-b5ea-43e25ca21f45-288.png",
+        "assignedImagePath": "/images/monsters/monster-zero-sugar-original.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "fd18989c-e788-4236-9183-5ea5fc0a1a50-265.png",
+          "assignedImagePath": "/images/monsters/monster-zero-sugar-original--alt-1.webp",
+          "confidenceScore": 100,
+          "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+        }
+      ]
+    },
+    "monster-juice-viking-berry": {
+      "primary": {
+        "originalFilename": "857ed330-88b1-42ca-a68e-1500d7bafc61-240.png",
+        "assignedImagePath": "/images/monsters/monster-juice-viking-berry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-145": {
+      "primary": {
+        "originalFilename": "86a215ec-9aa8-4a30-9a75-d3c53c10fb19-373.png",
+        "assignedImagePath": "/images/monsters/monster-csv-145.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-triple-shot-mocha": {
+      "primary": {
+        "originalFilename": "8cc07f34-396f-4a48-84c9-bd4360b48c8d-317.png",
+        "assignedImagePath": "/images/monsters/monster-java-triple-shot-mocha.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-159": {
+      "primary": {
+        "originalFilename": "8f559501-d9f3-4b2a-bc49-d4d92f7e2afb-419.png",
+        "assignedImagePath": "/images/monsters/monster-csv-159.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-rojo-tea": {
+      "primary": {
+        "originalFilename": "903e63e0-3cee-4696-924c-eddc1dfd4f2d-341.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-rojo-tea.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-protean": {
+      "primary": {
+        "originalFilename": "91167b2f-72e9-4792-8c8d-3fac18c8bddf-339.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-protean.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-127": {
+      "primary": {
+        "originalFilename": "97657f8e-6ddb-43e0-9161-06c64fae521b-294.png",
+        "assignedImagePath": "/images/monsters/monster-csv-127.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-20": {
+      "primary": {
+        "originalFilename": "988d15c8-b2f1-4b6e-be25-5d5ccfb6f6f2-425.png",
+        "assignedImagePath": "/images/monsters/monster-csv-20.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-126": {
+      "primary": {
+        "originalFilename": "9a70fd97-b9d5-4b2a-85d8-9605bb3a7357-310.png",
+        "assignedImagePath": "/images/monsters/monster-csv-126.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-160": {
+      "primary": {
+        "originalFilename": "9ae30de3-aa0a-43c2-b29f-d4a59da64772-418.png",
+        "assignedImagePath": "/images/monsters/monster-csv-160.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-muscle-chocolate": {
+      "primary": {
+        "originalFilename": "9d6818c0-02de-4e18-ad21-d73a094637ce-427.png",
+        "assignedImagePath": "/images/monsters/monster-muscle-chocolate.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-6": {
+      "primary": {
+        "originalFilename": "9e6dfa15-bcc5-4baf-9d7d-0b268590319b-251.png",
+        "assignedImagePath": "/images/monsters/monster-csv-6.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-super-cola-japan": {
+      "primary": {
+        "originalFilename": "a20faa22-cd3f-4907-a6a8-51aa927d4a75-262.png",
+        "assignedImagePath": "/images/monsters/monster-super-cola-japan.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-toffee": {
+      "primary": {
+        "originalFilename": "a22f274b-a084-4628-b2aa-b93c4347076c-315.png",
+        "assignedImagePath": "/images/monsters/monster-java-toffee.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-lewis-hamilton-44": {
+      "primary": {
+        "originalFilename": "a4a70060-b396-4348-be61-db6b4500f155-289.png",
+        "assignedImagePath": "/images/monsters/monster-lewis-hamilton-44.webp",
+        "confidenceScore": 94,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-blue-hawaiian": {
+      "primary": {
+        "originalFilename": "a6fc462e-1b72-4ca7-9544-efe8140ee9d9-268.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-blue-hawaiian.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-122": {
+      "primary": {
+        "originalFilename": "a76612ef-0ad7-4e47-adcd-dbef4ea031e3-311.png",
+        "assignedImagePath": "/images/monsters/monster-csv-122.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-violet": {
+      "primary": {
+        "originalFilename": "aa9dcd51-adfc-4365-9913-04d4598cd9bb-283.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-violet.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-strawberry-lemonade": {
+      "primary": {
+        "originalFilename": "aaee20b2-d241-49a7-9c9a-79187dbb05b8-342.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-strawberry-lemonade.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-raspberry-tea": {
+      "primary": {
+        "originalFilename": "aafe1e06-59a1-4ce0-864a-e40bfa2028d6-340.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-raspberry-tea.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-super-sport-red-dawg": {
+      "primary": {
+        "originalFilename": "ae307aae-156e-4df3-9e9a-14b40a84bf91-406.png",
+        "assignedImagePath": "/images/monsters/monster-hydro-super-sport-red-dawg.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-rehab-peach-tea": {
+      "primary": {
+        "originalFilename": "b0204b8e-9df8-4c9d-b582-69257da76b97-337.png",
+        "assignedImagePath": "/images/monsters/monster-rehab-peach-tea.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-pipeline-punch": {
+      "primary": {
+        "originalFilename": "b0a12ba4-0132-40f5-a550-bb3387142afb-234.png",
+        "assignedImagePath": "/images/monsters/monster-pipeline-punch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-12": {
+      "primary": {
+        "originalFilename": "b1f8a2c8-129a-42bd-9a68-48b680d6fbbd-245.png",
+        "assignedImagePath": "/images/monsters/monster-csv-12.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-162": {
+      "primary": {
+        "originalFilename": "b3f083d9-f426-420e-90bd-91b47718774f-254.png",
+        "assignedImagePath": "/images/monsters/monster-csv-162.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-128": {
+      "primary": {
+        "originalFilename": "b7dd4fc2-eeb5-4666-a698-017b25a1a8ff-306.png",
+        "assignedImagePath": "/images/monsters/monster-csv-128.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-maxx-super-dry": {
+      "primary": {
+        "originalFilename": "b7e89b44-1f24-41e2-ae46-a25be4eb4d51-421.png",
+        "assignedImagePath": "/images/monsters/monster-maxx-super-dry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-165": {
+      "primary": {
+        "originalFilename": "b8e3b0d4-b4e0-4dba-a32d-12ae861fbbaa-437.png",
+        "assignedImagePath": "/images/monsters/monster-csv-165.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-rio-punch": {
+      "primary": {
+        "originalFilename": "ba0ba3b5-b1a7-4910-86cc-6c8980c2bc4e-237.png",
+        "assignedImagePath": "/images/monsters/monster-juice-rio-punch.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-swiss-chocolate": {
+      "primary": {
+        "originalFilename": "c1e46146-362e-4a94-8ee8-a88c4b90a887-314.png",
+        "assignedImagePath": "/images/monsters/monster-java-swiss-chocolate.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-tropical-thunder": {
+      "primary": {
+        "originalFilename": "c4d14491-47a4-43dd-bea4-b160ecae62ec-397.png",
+        "assignedImagePath": "/images/monsters/monster-hydro-tropical-thunder.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": [
+        {
+          "originalFilename": "acc14724-bfd9-47d7-806e-c6b6baa5912d.png",
+          "assignedImagePath": null,
+          "confidenceScore": 95,
+          "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+        }
+      ]
+    },
+    "monster-csv-113": {
+      "primary": {
+        "originalFilename": "c82163d6-0273-451c-8ea2-859169a34596-318.png",
+        "assignedImagePath": "/images/monsters/monster-csv-113.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-120": {
+      "primary": {
+        "originalFilename": "cd380fb9-da95-49ef-842c-931d5ff0402b-305.png",
+        "assignedImagePath": "/images/monsters/monster-csv-120.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-citron": {
+      "primary": {
+        "originalFilename": "cd3d264d-6463-4c5e-bea6-34ca6a05144b-270.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-citron.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-hydro-super-sport-blue-streak": {
+      "primary": {
+        "originalFilename": "compressed-180.webp",
+        "assignedImagePath": "/images/monsters/monster-hydro-super-sport-blue-streak.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-300": {
+      "primary": {
+        "originalFilename": "compressed-259.webp",
+        "assignedImagePath": "/images/monsters/monster-csv-300.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-134": {
+      "primary": {
+        "originalFilename": "compressed-300.webp",
+        "assignedImagePath": "/images/monsters/monster-csv-134.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-77": {
+      "primary": {
+        "originalFilename": "compressed-322.webp",
+        "assignedImagePath": "/images/monsters/monster-csv-77.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-zero": {
+      "primary": {
+        "originalFilename": "d75bf5aa-2c1c-4c0b-8290-b31295bbe186-286.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-zero.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-161": {
+      "primary": {
+        "originalFilename": "da346034-b77a-4880-b7c7-0b225e769f9e-253.png",
+        "assignedImagePath": "/images/monsters/monster-csv-161.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-96": {
+      "primary": {
+        "originalFilename": "da6d785c-2b50-4a84-9a44-6d6a0ef1a3b6-382.png",
+        "assignedImagePath": "/images/monsters/monster-csv-96.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-red-white-blue-ripper": {
+      "primary": {
+        "originalFilename": "dbf3ffa5-cc7f-4037-8645-bab0a14bd6d6-278.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-red-white-blue-ripper.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-17": {
+      "primary": {
+        "originalFilename": "e0c25ff5-877c-4ef7-b5f2-da5f42152470-260.png",
+        "assignedImagePath": "/images/monsters/monster-csv-17.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-absolutely-zero": {
+      "primary": {
+        "originalFilename": "e601ca30-2b1b-4c07-8b58-04d37b9dff76-242.png",
+        "assignedImagePath": "/images/monsters/monster-absolutely-zero.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-import": {
+      "primary": {
+        "originalFilename": "e624a752-29de-4986-8067-e0950366a611-250.png",
+        "assignedImagePath": "/images/monsters/monster-import.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-juice-khaos": {
+      "primary": {
+        "originalFilename": "e764e114-90cc-4ae6-8451-5e685bf559d7-228.png",
+        "assignedImagePath": "/images/monsters/monster-juice-khaos.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-java-irish-blend": {
+      "primary": {
+        "originalFilename": "e8208984-1222-4939-95bd-7150e78610ba-302.png",
+        "assignedImagePath": "/images/monsters/monster-java-irish-blend.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-m3-super-concentrate": {
+      "primary": {
+        "originalFilename": "eddc20a1-cfff-4ff9-a4b5-5e1d87bfac59-257.png",
+        "assignedImagePath": "/images/monsters/monster-m3-super-concentrate.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-ultra-sunrise": {
+      "primary": {
+        "originalFilename": "ee0931de-9db1-4f2b-ae8e-726a390d3a5d-281.png",
+        "assignedImagePath": "/images/monsters/monster-ultra-sunrise.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-103": {
+      "primary": {
+        "originalFilename": "ef27cdeb-9fda-45b7-90b4-6a61cb43fb17-394.png",
+        "assignedImagePath": "/images/monsters/monster-csv-103.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-nitrous-super-dry": {
+      "primary": {
+        "originalFilename": "ef75dfbc-99f1-42d3-b8dc-e898012549c3-389.png",
+        "assignedImagePath": "/images/monsters/monster-nitrous-super-dry.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-lo-carb": {
+      "primary": {
+        "originalFilename": "f048214e-9590-411e-91f5-55e0c23cbccc-252.png",
+        "assignedImagePath": "/images/monsters/monster-lo-carb.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-energy-unleaded": {
+      "primary": {
+        "originalFilename": "f42e7b1f-cb0c-4a2b-bf13-cfa1c85f2135-264.png",
+        "assignedImagePath": "/images/monsters/monster-energy-unleaded.webp",
+        "confidenceScore": 100,
+        "matchingMethod": "BeastVault source URL recovered from HAR + exact product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-140": {
+      "primary": {
+        "originalFilename": "fef656df-3ad4-4620-a02b-a1ecdd7eb99a-369.png",
+        "assignedImagePath": "/images/monsters/monster-csv-140.webp",
+        "confidenceScore": 95,
+        "matchingMethod": "BeastVault source URL recovered from HAR + fuzzy product name/alias"
+      },
+      "alternates": []
+    },
+    "monster-csv-176": {
+      "primary": {
+        "originalFilename": "39f39d6f-8691-4b9b-84cd-296b4ad79c89.png",
+        "assignedImagePath": null,
+        "confidenceScore": 88,
+        "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+      },
+      "alternates": []
+    },
+    "monster-csv-175": {
+      "primary": {
+        "originalFilename": "compressed-126.webp",
+        "assignedImagePath": null,
+        "confidenceScore": 88,
+        "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+      },
+      "alternates": []
+    },
+    "monster-gronk": {
+      "primary": {
+        "originalFilename": "compressed-287.webp",
+        "assignedImagePath": null,
+        "confidenceScore": 95,
+        "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+      },
+      "alternates": []
+    },
+    "monster-mutant-super-soda": {
+      "primary": {
+        "originalFilename": "d49a3974-2175-4118-b180-23bfe2b8ba31.png",
+        "assignedImagePath": null,
+        "confidenceScore": 95,
+        "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match"
+      },
+      "alternates": []
+    }
+  },
+  "newMatches": [
+    {
+      "productId": "monster-csv-176",
+      "productName": "Nasty Beast Hard Tea Peach (6% ABV)",
+      "originalFilename": "39f39d6f-8691-4b9b-84cd-296b4ad79c89.png",
+      "ocrText": "= aA — ee: “Tt = oe ee i a = = 9 ’ F F i i H 4 “6 —_ = Py, ‘ — , ri om ‘1s ee, P f a i \" = a d 4 J 7 | F : rs mm { a <5 a u fe “iy | Lp 4 i ai ma xi i a ' |",
+      "confidenceScore": 88,
+      "meanMatchedOcrConfidence": 83.1,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "39f39d6f-8691-4b9b-84cd-296b4ad79c89-333.png"
+      ],
+      "role": "primary"
+    },
+    {
+      "productId": "monster-hydro-blue-ice",
+      "productName": "Monster Hydro Blue Ice",
+      "originalFilename": "75ffc349-2c0c-44f8-8e74-35a335c58567.png",
+      "ocrText": "| —_—— — BLUE ICE MONIT | — i | bc he",
+      "confidenceScore": 95,
+      "meanMatchedOcrConfidence": 84.5,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "75ffc349-2c0c-44f8-8e74-35a335c58567-407.png"
+      ],
+      "role": "alternate"
+    },
+    {
+      "productId": "monster-hydro-tropical-thunder",
+      "productName": "Monster Hydro Tropical Thunder",
+      "originalFilename": "acc14724-bfd9-47d7-806e-c6b6baa5912d.png",
+      "ocrText": "4 — = a ~ THUNDE: j * is P | i ma a & ta Wi J oe",
+      "confidenceScore": 95,
+      "meanMatchedOcrConfidence": 80.0,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "acc14724-bfd9-47d7-806e-c6b6baa5912d-414.png"
+      ],
+      "role": "alternate"
+    },
+    {
+      "productId": "monster-csv-175",
+      "productName": "Nasty Beast Hard Tea Original (6% ABV)",
+      "originalFilename": "compressed-126.webp",
+      "ocrText": "BY ‘ms Vi ‘ai ORIGINAL ~—",
+      "confidenceScore": 88,
+      "meanMatchedOcrConfidence": 54.8,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "compressed-349.webp"
+      ],
+      "role": "primary"
+    },
+    {
+      "productId": "monster-gronk",
+      "productName": "Monster Gronk",
+      "originalFilename": "compressed-287.webp",
+      "ocrText": "mx | | | \\ \\ a vp (GRO NK",
+      "confidenceScore": 95,
+      "meanMatchedOcrConfidence": 91.3,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "compressed-64.webp"
+      ],
+      "role": "primary"
+    },
+    {
+      "productId": "monster-mutant-super-soda",
+      "productName": "Mutant Super Soda",
+      "originalFilename": "d49a3974-2175-4118-b180-23bfe2b8ba31.png",
+      "ocrText": "M UTANI",
+      "confidenceScore": 95,
+      "meanMatchedOcrConfidence": 92.7,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "d49a3974-2175-4118-b180-23bfe2b8ba31-435.png"
+      ],
+      "role": "primary"
+    },
+    {
+      "productId": "monster-hydro-purple-passion",
+      "productName": "Monster Hydro Purple Passion",
+      "originalFilename": "dd25c670-8e03-4794-b106-0d6fb11d04d0.png",
+      "ocrText": "PURPLE PASS\\O® f . , 7 Ps, {J F ij - (E (MPNSTER is",
+      "confidenceScore": 95,
+      "meanMatchedOcrConfidence": 94.1,
+      "matchingMethod": "Local Tesseract OCR + unique product-name/flavour match",
+      "duplicateFilenames": [
+        "dd25c670-8e03-4794-b106-0d6fb11d04d0-411.png"
+      ],
+      "role": "alternate"
+    }
+  ],
+  "skippedDuplicateFiles": [
+    {
+      "originalFilename": "a7f36c54-b923-402b-b69b-fffb71f5cbde-398.png",
+      "duplicateOfProductId": "monster-csv-103"
+    },
+    {
+      "originalFilename": "a7f36c54-b923-402b-b69b-fffb71f5cbde.png",
+      "duplicateOfProductId": "monster-csv-103"
+    }
+  ]
+}

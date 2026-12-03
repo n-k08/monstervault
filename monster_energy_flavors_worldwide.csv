@@ -1,0 +1,306 @@
+Number,Name,Category,Status,Year_Released,Country
+1,Monster Energy (Original Green),Standard / Core,Running,2002,Worldwide
+2,Lo-Carb,Standard / Core,Running,2003,"US, Canada"
+3,Absolutely Zero,Standard / Core,Discontinued,2012,Worldwide
+4,Zero Sugar (New Green),Standard / Core,Running,2023,"US, UK, EU, Canada"
+5,Import,Standard / Core,Running,2009,"US, Australia, NZ"
+6,Import Light,Standard / Core,Discontinued,2010,US
+7,Export,Standard / Core,Discontinued,2011,Europe
+8,Unleaded (Caffeine-Free),Standard / Core,Discontinued,2014,US
+9,Assault,Standard / Core,Running (UK/EU) / Discontinued (US),2005,"UK, EU, Canada"
+10,Heavy Metal,Standard / Core,Discontinued,2007,US
+11,Cuba-Lima / Cuba-Lime,Standard / Core,Discontinued,2012,"US, Japan"
+12,Cuba-Libre,Standard / Core,Discontinued,2018,Japan
+13,Monster Energy DUB,Standard / Core,Discontinued,2012,US
+14,Monster Energy M3,Standard / Core,Running,2012,Japan
+15,ExtraStrength,Standard / Core,Discontinued,2009,US
+16,Übermonster,Standard / Core,Discontinued,2012,"US, Germany"
+17,Mule Ginger Brew,Standard / Core,Running (UK/EU) / Discontinued (US),2019,"UK, EU"
+18,Super Cola (Japan),Standard / Core,Running,2021,Japan
+19,Electric Blue,Standard / Core,Running,2025,US
+20,Orange Dreamsicle,Standard / Core,Running,2022,"US, UK, Canada"
+21,Vanilla Shot (Regular & Zero Sugar),Standard / Core,Running,2026,US
+22,Strawberry Shot (Regular & Zero Sugar),Standard / Core,Running,2026,US
+23,Fury (Ukraine / Nigeria),Standard / Core,Running,2019,"Ukraine, Nigeria"
+24,Mucho Loco,Standard / Core,Running,2021,"Mexico, Latin America"
+25,Ultra Zero (White Monster),Monster Ultra,Running,2012,Worldwide
+26,Ultra Red,Monster Ultra,Discontinued,2013,"US, UK, EU"
+27,Ultra Blue,Monster Ultra,Discontinued,2013,"US, UK, EU"
+28,Ultra Violet,Monster Ultra,Running,2016,"US, UK, EU, Canada"
+29,Ultra Citron,Monster Ultra,Discontinued,2015,"Europe, South Korea"
+30,Ultra Sunrise,Monster Ultra,Running,2014,"US, Canada, South Korea"
+31,Ultra Black,Monster Ultra,Running (Limited),2014,"US, UK"
+32,Ultra Paradise,Monster Ultra,Running,2019,"US, UK, EU, Japan"
+33,Ultra Fiesta / Ultra Fiesta Mango,Monster Ultra,Running,2020,"US, UK, EU, Canada"
+34,Ultra Rosá,Monster Ultra,Running (UK/EU) / Discontinued (US),2020,"UK, EU, Canada"
+35,Ultra Watermelon,Monster Ultra,Running (UK/EU) / Discontinued (US),2020,"UK, EU"
+36,Ultra Gold,Monster Ultra,Running (UK/EU) / Discontinued (US),2021,"UK, EU, South Africa"
+37,Ultra Peachy Keen,Monster Ultra,Running,2022,"US, UK, EU, Japan"
+38,Ultra Strawberry Dreams,Monster Ultra,Running,2023,"US, UK, EU, Canada"
+39,Ultra Fantasy Ruby Red,Monster Ultra,Running,2024,"US, UK, Canada"
+40,Ultra Vice Guava,Monster Ultra,Running,2024,"US, UK, Canada"
+41,Ultra Blue Hawaiian,Monster Ultra,Running,2025,US
+42,Ultra Wild Passion,Monster Ultra,Running,2026,"US, Canada"
+43,Ultra Punk Punch,Monster Ultra,Running,2026,US
+44,"Ultra Red, White & Blue Razz",Monster Ultra,Running,2026,US
+45,M-80,Juiced & Punch,Discontinued,2007,US
+46,Ripper,Juiced & Punch,Running (UK/EU) / Discontinued (US),2009,"UK, Europe"
+47,Khaos,Juiced & Punch,Discontinued,2005,"US, Japan, Latin America"
+48,Khaotic,Juiced & Punch,Running (UK/EU) / Discontinued (US),2020,"UK, EU, Canada"
+49,MIXXD / MIXXD Punch,Juiced & Punch,Running (UK/EU),2007,"UK, Europe"
+50,Pipeline Punch,Juiced & Punch,Running,2015,Worldwide
+51,Mango Loco,Juiced & Punch,Running,2017,Worldwide
+52,Pacific Punch,Juiced & Punch,Running,2018,"US, UK, EU, Canada"
+53,Baller's Blend,Juiced & Punch,Discontinued,2014,US
+54,Mad Dog,Juiced & Punch,Discontinued,2014,US
+55,Monarch / Papillon,Juiced & Punch,Running (UK/EU) / Discontinued (US),2020,"UK, Europe"
+56,Aussie Lemonade,Juiced & Punch,Running (UK/EU) / Discontinued (US),2022,"UK, Europe"
+57,Rio Punch,Juiced & Punch,Running,2024,"US, UK, EU"
+58,Bad Apple,Juiced & Punch,Running,2024,"US, UK, EU"
+59,Viking Berry,Juiced & Punch,Running,2025,US
+60,Voodoo Grape,Juiced & Punch,Running,2026,US
+61,Strawberry Lemonade (Juice),Juiced & Punch,Running,2026,US
+62,Fury Punch,Juiced & Punch,Running,2021,Latin America
+63,Fruit Punch,Juiced & Punch,Running,2020,Latin America
+64,Tropical Thunder (Juice),Juiced & Punch,Running,2021,"Latin America, South Africa"
+65,Lewis Hamilton 44 (LH44),Sport / Athlete Editions,Discontinued,2017,"UK, Europe"
+66,Lewis Hamilton Zero Sugar,Sport / Athlete Editions,Discontinued,2022,"UK, Europe"
+67,VR | 46 The Doctor,Sport / Athlete Editions,Running,2014,"UK, Europe"
+68,VR | 46 Zero Sugar,Sport / Athlete Editions,Running,2024,"UK, Europe"
+69,Rob Gronkowski Gronk,Sport / Athlete Editions,Discontinued,2016,US
+70,Lando Norris Zero Sugar,Sport / Athlete Editions,Running,2025,"US, UK, EU"
+71,Full Throttle Zero Sugar,Sport / Athlete Editions,Running,2025,"UK, Europe"
+72,Nitrous / Nitro Super Dry,Nitrous / Monster Nitro,Running,2009,"US, UK, EU"
+73,Nitrous Killer-B,Nitrous / Monster Nitro,Discontinued,2009,US
+74,Nitrous Anti-Gravity,Nitrous / Monster Nitro,Discontinued,2009,US
+75,Nitrous Black Ice,Nitrous / Monster Nitro,Discontinued,2011,US
+76,Nitro Cosmic Peach,Nitrous / Monster Nitro,Running (UK/EU),2023,"UK, Europe"
+77,Nitro Blue Flash,Nitrous / Monster Nitro,Discontinued,2022,US
+78,Reserve White Pineapple,Monster Reserve,Running (UK/EU),2021,"UK, Europe"
+79,Reserve Watermelon,Monster Reserve,Running (UK/EU),2021,"UK, Europe"
+80,Reserve Orange Dreamsicle,Monster Reserve,Running,2022,"US, UK, Canada"
+81,Reserve Peaches N' Crème,Monster Reserve,Discontinued,2024,"US, Canada"
+82,Reserve Kiwi Strawberry,Monster Reserve,Discontinued,2023,US
+83,Rehab Lemonade (Tea + Lemonade),Rehab & Dragon Tea,Running,2011,"US, Europe"
+84,Rehab Orangeade,Rehab & Dragon Tea,Discontinued,2012,US
+85,Rehab Peach Tea,Rehab & Dragon Tea,Running,2013,"US, Europe"
+86,Rehab Pink Lemonade,Rehab & Dragon Tea,Discontinued,2013,US
+87,Rehab Rojo Tea,Rehab & Dragon Tea,Discontinued,2011,US
+88,Rehab Green Tea,Rehab & Dragon Tea,Running,2011,US
+89,Rehab Dragon Fruit,Rehab & Dragon Tea,Discontinued,2014,US
+90,Rehab Protean,Rehab & Dragon Tea,Discontinued,2012,US
+91,Rehab Strawberry Lemonade,Rehab & Dragon Tea,Discontinued,2021,US
+92,Rehab Watermelon,Rehab & Dragon Tea,Discontinued,2022,US
+93,Rehab Wild Berry Tea,Rehab & Dragon Tea,Running,2023,US
+94,Dragon Tea White Tea,Rehab & Dragon Tea,Discontinued,2018,US
+95,Dragon Tea Green Tea,Rehab & Dragon Tea,Discontinued,2018,US
+96,Dragon Tea Yerba Mate,Rehab & Dragon Tea,Discontinued,2018,US
+97,Dragon Tea Peach,Rehab & Dragon Tea,Discontinued,2020,"US, Brazil"
+98,Dragon Tea Raspberry,Rehab & Dragon Tea,Discontinued,2020,US
+99,Dragon Iced Tea Lemon (China),Rehab & Dragon Tea,Running,2021,China
+100,Dragon Iced Tea Peach (China),Rehab & Dragon Tea,Running,2021,China
+101,Hydro Mean Green,Hydro & Super Fuel,Discontinued,2017,"US, UK"
+102,Hydro Tropical Thunder,Hydro & Super Fuel,Discontinued,2017,"US, UK"
+103,Hydro Manic Melon,Hydro & Super Fuel,Discontinued,2017,"US, UK"
+104,Hydro Purple Passion,Hydro & Super Fuel,Discontinued,2018,US
+105,Hydro Blue Ice,Hydro & Super Fuel,Discontinued,2018,US
+106,Hydro Zero Sugar,Hydro & Super Fuel,Discontinued,2018,US
+107,Hydro Red Dawg,Hydro & Super Fuel,Discontinued,2020,US
+108,Hydro Blue Streak,Hydro & Super Fuel,Discontinued,2020,US
+109,Hydro Hang Time,Hydro & Super Fuel,Discontinued,2020,US
+110,Super Fuel Striker,Hydro & Super Fuel,Discontinued,2021,"US, UK"
+111,Super Fuel Hang Time,Hydro & Super Fuel,Discontinued,2021,"US, UK"
+112,Super Fuel Charge,Hydro & Super Fuel,Discontinued,2021,"US, UK"
+113,Java Vanilla Light,Java & Coffee,Discontinued,2010,US
+114,Java Kona Blend,Java & Coffee,Discontinued,2009,US
+115,Java Irish Blend,Java & Coffee,Discontinued,2009,"US, Canada"
+116,Java Irish Crème,Java & Coffee,Running,2024,"US, Canada"
+117,Java Mean Bean,Java & Coffee,Running,2007,"US, Canada"
+118,Java Loca Moca,Java & Coffee,Running,2007,"US, Canada"
+119,Java Cappuccino,Java & Coffee,Discontinued,2012,US
+120,Java Kona Cappuccino,Java & Coffee,Discontinued,2013,US
+121,Java Toffee,Java & Coffee,Discontinued,2010,US
+122,Java Originale,Java & Coffee,Discontinued,2009,US
+123,Java Swiss Chocolate,Java & Coffee,Discontinued,2011,US
+124,Java Chai Hai,Java & Coffee,Discontinued,2008,US
+125,Java Russian Blend,Java & Coffee,Discontinued,2008,US
+126,Java Nut-Up,Java & Coffee,Discontinued,2008,US
+127,Java Big Black,Java & Coffee,Discontinued,2007,US
+128,Java Lo-Ball,Java & Coffee,Discontinued,2008,US
+129,Java Salted Caramel,Java & Coffee,Running,2016,"US, Canada"
+130,Java Café Latte,Java & Coffee,Running,2022,US
+131,Java Farmer's Oats (Oatmilk),Java & Coffee,Discontinued,2019,US
+132,Java Sweet Black,Java & Coffee,Discontinued,2020,US
+133,Java French Vanilla,Java & Coffee,Discontinued,2021,US
+134,Java Dubai Chocolate,Java & Coffee,Running,2026,US
+135,Killer Brew Triple Shot Loca Moca,Java & Coffee,Running,2025,"US, Canada"
+136,Killer Brew Triple Shot Mean Bean,Java & Coffee,Running,2025,"US, Canada"
+137,Killer Brew Triple Shot Vanilla,Java & Coffee,Running,2025,"US, Canada"
+138,Cold Brew Sweet Black,Java & Coffee,Discontinued,2022,US
+139,Cold Brew Latte,Java & Coffee,Discontinued,2022,US
+140,Espresso & Milk,Espresso & X-Presso,Discontinued,2018,"US, UK, EU"
+141,Vanilla Espresso,Espresso & X-Presso,Discontinued,2018,"US, UK, EU"
+142,Salted Caramel Espresso,Espresso & X-Presso,Discontinued,2019,"UK, EU"
+143,Triple Shot Espresso,Espresso & X-Presso,Discontinued,2020,US
+144,X-Presso Hammer,Espresso & X-Presso,Discontinued,2011,US
+145,X-Presso Midnite,Espresso & X-Presso,Discontinued,2011,US
+146,Muscle Chocolate,Muscle Monster,Discontinued,2013,US
+147,Muscle Vanilla,Muscle Monster,Discontinued,2013,US
+148,Muscle Strawberry,Muscle Monster,Discontinued,2014,US
+149,Muscle Banana,Muscle Monster,Discontinued,2015,US
+150,Muscle Chocolate Shake,Muscle Monster,Discontinued,2016,US
+151,Muscle Vanilla Whip,Muscle Monster,Discontinued,2016,US
+152,Muscle Café Latte,Muscle Monster,Discontinued,2016,US
+153,Muscle Coffee,Muscle Monster,Discontinued,2013,US
+154,Muscle Peanut Butter Cup,Muscle Monster,Discontinued,2014,US
+155,MAXX Eclipse,MAXX & M-100,Discontinued,2018,US
+156,MAXX Solaris,MAXX & M-100,Discontinued,2018,US
+157,MAXX Super Dry,MAXX & M-100,Discontinued,2018,US
+158,MAXX Zero Sugar,MAXX & M-100,Discontinued,2019,US
+159,MAXX Rad Red,MAXX & M-100,Discontinued,2020,US
+160,MAXX Mango Matic,MAXX & M-100,Discontinued,2020,US
+161,M-100 Ghost,MAXX & M-100,Discontinued,2013,US
+162,M-100 Phantom,MAXX & M-100,Discontinued,2013,US
+163,Mutant Original Green,Mutant & Specialty,Discontinued,2016,US
+164,Mutant Red Dawn,Mutant & Specialty,Discontinued,2016,US
+165,Mutant White Lightning,Mutant & Specialty,Discontinued,2017,US
+166,Hitman Energy Shooter Original,Mutant & Specialty,Discontinued,2008,US
+167,Hitman Energy Shooter Lo-Carb,Mutant & Specialty,Discontinued,2009,US
+168,Hitman Energy Shooter Sniper,Mutant & Specialty,Discontinued,2009,US
+169,Tour Water Still,Mutant & Specialty,Running,2023,US
+170,Tour Water Sparkling,Mutant & Specialty,Running,2023,US
+171,The Beast Unleashed Mean Green (6% ABV),Hard / Alcoholic,Running,2023,US
+172,The Beast Unleashed White Haze (6% ABV),Hard / Alcoholic,Running,2023,US
+173,The Beast Unleashed Peach Perfect (6% ABV),Hard / Alcoholic,Running,2023,US
+174,The Beast Unleashed Scary Berries (6% ABV),Hard / Alcoholic,Running,2023,US
+175,Nasty Beast Hard Tea Original (6% ABV),Hard / Alcoholic,Running,2024,US
+176,Nasty Beast Hard Tea Peach (6% ABV),Hard / Alcoholic,Running,2024,US
+177,Nasty Beast Hard Tea Green Tea (6% ABV),Hard / Alcoholic,Running,2024,US
+178,Nasty Beast Hard Tea Half & Half (6% ABV),Hard / Alcoholic,Running,2024,US
+179,Monster Energy Super Cola (Japan — Original Formula),Regional / International,Running,2021,Japan
+180,Monster Energy Super Cola (Japan — Bottle Can Edition),Regional / International,Running,2022,Japan
+181,Monster Energy M3 Extra Strength (Japan — Glass Bottle),Regional / International,Running,2012,Japan
+182,Monster Energy M3 Extra Strength (Japan — Can Edition),Regional / International,Running,2018,Japan
+183,Monster Energy Khaos (Japan Reformulation),Regional / International,Discontinued,2013,Japan
+184,Monster Energy Pipeline Punch (Japan Edition),Regional / International,Running,2019,Japan
+185,Monster Energy Mango Loco (Japan Edition),Regional / International,Running,2022,Japan
+186,Monster Energy Ultra Paradise (Japan Edition),Regional / International,Running,2020,Japan
+187,Monster Energy Ultra Peachy Keen (Japan Edition),Regional / International,Running,2023,Japan
+188,Monster Energy Ultra Violet (Japan Edition),Regional / International,Running,2024,Japan
+189,Monster Energy Dragon Iced Tea Lemon (China),Regional / International,Running,2021,China
+190,Monster Energy Dragon Iced Tea Peach (China),Regional / International,Running,2021,China
+191,Monster Energy Classic (China — Non-Carbonated Formula),Regional / International,Running,2016,China
+192,Monster Energy Ultra Citron (South Korea Edition),Regional / International,Discontinued,2016,South Korea
+193,Monster Energy Ultra Sunrise (South Korea Edition),Regional / International,Running,2021,South Korea
+194,Monster Energy Fury (Nigeria / West Africa),Regional / International,Running,2020,Nigeria
+195,Monster Energy Fury (Ukraine / Eastern Europe),Regional / International,Running,2019,Ukraine
+196,Monster Energy Fury Punch (Latin America),Regional / International,Running,2021,Latin America
+197,Monster Energy Tropical Thunder (Latin America / South Africa),Regional / International,Running,2021,"Latin America, South Africa"
+198,Monster Energy Mucho Loco (Mexico / Latin America),Regional / International,Running,2021,Mexico
+199,Monster Energy Mango Loco (Brazil Formula),Regional / International,Running,2020,Brazil
+200,Monster Energy Dragon Tea Mate (Brazil),Regional / International,Discontinued,2020,Brazil
+201,Monster Energy Dragon Tea Peach (Brazil),Regional / International,Running,2020,Brazil
+202,Monster Energy Dragon Tea Lemon (Brazil),Regional / International,Running,2020,Brazil
+203,Monster Energy Zero (Colombia),Regional / International,Running,2021,Colombia
+204,Monster Energy Zero Sugar (Spain & Portugal Sin Azúcar),Regional / International,Running,2023,"Spain, Portugal"
+205,Monster Energy Black Monster (Russia — Original),Regional / International,Discontinued,2015,Russia
+206,Monster Energy Black Monster Ultra (Russia — White),Regional / International,Discontinued,2017,Russia
+207,Monster Energy Black Monster Ultra Sunrise (Russia),Regional / International,Discontinued,2019,Russia
+208,Monster Energy Black Monster Khaos (Russia),Regional / International,Discontinued,2016,Russia
+209,Monster Energy Black Monster Assault (Russia),Regional / International,Discontinued,2018,Russia
+210,Monster Energy Black Monster The Doctor (Russia),Regional / International,Discontinued,2018,Russia
+211,Monster Energy Monarch (Europe — Peach Nectarine),Regional / International,Running,2021,"UK, Europe"
+212,Monster Energy Papillon (North America — Peach Nectarine),Regional / International,Discontinued,2020,"US, Canada"
+213,Monster Energy Lewis Hamilton 44 (Red Can — Original Formula),Regional / International,Discontinued,2017,"UK, Europe"
+214,Monster Energy Lewis Hamilton 44 (Red Can — Low-Sugar Formula),Regional / International,Discontinued,2020,"UK, Europe"
+215,Monster Energy Lewis Hamilton Zero Sugar (Blue/Yellow Can),Regional / International,Discontinued,2022,"UK, Europe"
+216,Monster Energy Lando Norris Zero Sugar (Limited Gold Edition),Regional / International,Discontinued,2025,UK
+217,Monster Energy Assault (2005 Original Cherry-Cola Formula),Formula Eras & Re-Releases,Discontinued,2005,"US, UK, EU"
+218,Monster Energy Assault (2021 Camo Bourbon-Cola Reformulation),Formula Eras & Re-Releases,Running (UK/EU),2021,"UK, EU, Canada"
+219,Monster Energy Khaos (50% Juice Original Formula),Formula Eras & Re-Releases,Discontinued,2005,US
+220,Monster Energy Khaos (30% Juice Revised Formula),Formula Eras & Re-Releases,Discontinued,2012,US
+221,Monster Energy Khaos (10% Juice EU Formula),Formula Eras & Re-Releases,Discontinued,2014,"UK, Europe"
+222,Monster Energy Ripper (50% Juice Original Formula),Formula Eras & Re-Releases,Discontinued,2009,"UK, Europe"
+223,Monster Energy Ripper (30% Juice Revised Formula),Formula Eras & Re-Releases,Discontinued,2014,"UK, Europe"
+224,Monster Energy Ripper (20% Juice Current UK/EU Formula),Formula Eras & Re-Releases,Running,2019,"UK, Europe"
+225,Monster Energy MIXXD (Original Black/Purple Can — Juiced),Formula Eras & Re-Releases,Discontinued,2007,"US, UK"
+226,Monster Energy MIXXD Punch (Revised Purple Can — Punch),Formula Eras & Re-Releases,Running,2017,"UK, Europe"
+227,Monster Energy Zero Sugar (2021 Blue-Claw Formula),Formula Eras & Re-Releases,Discontinued,2021,US
+228,Monster Energy Zero Sugar (2023 Green-Top OG Taste Formula),Formula Eras & Re-Releases,Running,2023,"US, UK, EU"
+229,Monster Energy Absolutely Zero (2012 Original Formula),Formula Eras & Re-Releases,Discontinued,2012,"US, UK, EU"
+230,Monster Energy Absolutely Zero (2018 Revised Formula),Formula Eras & Re-Releases,Discontinued,2018,"US, UK, EU"
+231,Monster Energy Zero Ultra (EU/UK Reformulated Formula),Formula Eras & Re-Releases,Running,2015,"UK, Europe"
+232,Monster Energy Ultra Red (EU/UK Reformulated Formula),Formula Eras & Re-Releases,Discontinued,2016,"UK, Europe"
+233,Monster Energy Ultra Blue (EU/UK Reformulated Formula),Formula Eras & Re-Releases,Discontinued,2017,"UK, Europe"
+234,Monster Energy Rehab Lemonade (Original 2011 Formula),Formula Eras & Re-Releases,Discontinued,2011,US
+235,Monster Energy Rehab Tea + Lemonade (Revised Formula),Formula Eras & Re-Releases,Running,2021,"US, Europe"
+236,Monster Energy Rehab Green Tea (Original Formula),Formula Eras & Re-Releases,Discontinued,2011,US
+237,Monster Energy Rehab Green Tea (2021 Revised Formula),Formula Eras & Re-Releases,Running,2021,US
+238,Java Monster Irish Blend (Original Formula),Formula Eras & Re-Releases,Discontinued,2009,"US, Canada"
+239,Java Monster Irish Crème (2024 Reformulation),Formula Eras & Re-Releases,Running,2024,"US, Canada"
+240,Java Monster Kona Blend (Original Formula),Formula Eras & Re-Releases,Discontinued,2009,US
+241,Java Monster Kona Cappuccino (Revised Formula),Formula Eras & Re-Releases,Discontinued,2013,US
+242,Monster Energy BFC (32 oz Giant Can),Size & Packaging Editions,Discontinued,2006,US
+243,Monster Energy Heavy Metal BFC (32 oz Can),Size & Packaging Editions,Discontinued,2007,US
+244,Monster Energy XXL Billabong Edition (2005),Size & Packaging Editions,Discontinued,2005,US
+245,Monster Energy Mega Monster (24 oz Resealable Cap Can),Size & Packaging Editions,Running,2008,"US, Canada"
+246,Monster Energy Mega Monster Lo-Carb (24 oz Resealable Can),Size & Packaging Editions,Running,2009,US
+247,Monster Energy Mega Monster Zero Ultra (24 oz Resealable Can),Size & Packaging Editions,Running,2016,US
+248,Monster Energy Mega Monster Mango Loco (24 oz Resealable Can),Size & Packaging Editions,Running,2021,US
+249,Monster Energy Mega Monster (553 ml UK/EU Resealable Can),Size & Packaging Editions,Running,2014,"UK, Europe"
+250,Monster Energy Mini / 8 oz Can (Original),Size & Packaging Editions,Running,2006,US
+251,Monster Energy Mini / 8 oz Can (Lo-Carb),Size & Packaging Editions,Discontinued,2007,US
+252,Monster Energy Mini / 8 oz Can (Absolutely Zero),Size & Packaging Editions,Discontinued,2013,US
+253,Monster Energy Aluminum Resealable Bottle (Japan/US),Size & Packaging Editions,Running,2019,"Japan, US"
+254,Monster Energy Limited Mega Mouth Glass Bottle,Size & Packaging Editions,Discontinued,2004,US
+255,Monster Energy Sweden Exclusive Glass Bottle,Size & Packaging Editions,Discontinued,2015,Sweden
+256,Monster Energy Tour Water — 16 oz Can (Still),Size & Packaging Editions,Running,2023,US
+257,Monster Energy Tour Water — 16 oz Can (Sparkling),Size & Packaging Editions,Running,2023,US
+258,Monster Energy Tour Water — 19.2 oz Resealable Can (Still),Size & Packaging Editions,Running,2023,US
+259,Monster Energy Tour Water — 19.2 oz Resealable Can (Sparkling),Size & Packaging Editions,Running,2023,US
+260,Monster Energy Brew Übermonster (Glass Bottle — Original),Size & Packaging Editions,Discontinued,2012,"US, Germany"
+261,Monster Energy Brew Übermonster (Aluminum Bottle — Revised),Size & Packaging Editions,Discontinued,2015,US
+262,Monster Energy Extra Strength Nitrous Super Dry (12 oz),Extra Strength & Sub-Variants,Discontinued,2009,US
+263,Monster Energy Extra Strength Nitrous Killer-B (12 oz),Extra Strength & Sub-Variants,Discontinued,2009,US
+264,Monster Energy Extra Strength Nitrous Anti-Gravity (12 oz),Extra Strength & Sub-Variants,Discontinued,2009,US
+265,Monster Energy Extra Strength Nitrous Black Ice (12 oz),Extra Strength & Sub-Variants,Discontinued,2011,US
+266,Monster Energy Extra Strength M-100 Ghost (12 oz),Extra Strength & Sub-Variants,Discontinued,2013,US
+267,Monster Energy Extra Strength M-100 Phantom (12 oz),Extra Strength & Sub-Variants,Discontinued,2013,US
+268,Monster Energy XG (Experimental / Test Market Variant),Extra Strength & Sub-Variants,Discontinued,2010,US
+269,Monster Hydro Manic Melon (Original Plastic Bottle),Extra Strength & Sub-Variants,Discontinued,2017,"US, UK"
+270,Monster Hydro Mean Green (Original Plastic Bottle),Extra Strength & Sub-Variants,Discontinued,2017,"US, UK"
+271,Monster Hydro Tropical Thunder (Original Plastic Bottle),Extra Strength & Sub-Variants,Discontinued,2017,"US, UK"
+272,Monster Hydro Purple Passion (Revised Can/Bottle),Extra Strength & Sub-Variants,Discontinued,2019,US
+273,Monster Hydro Blue Ice (Revised Can/Bottle),Extra Strength & Sub-Variants,Discontinued,2019,US
+274,Monster Hydro Red Dawg (Revised Bottle),Extra Strength & Sub-Variants,Discontinued,2020,US
+275,Monster Hydro Zero Sugar (Revised Bottle),Extra Strength & Sub-Variants,Discontinued,2020,US
+276,Monster HydroSport Super Fuel Striker,Extra Strength & Sub-Variants,Discontinued,2021,"US, UK"
+277,Monster HydroSport Super Fuel Hang Time,Extra Strength & Sub-Variants,Discontinued,2021,"US, UK"
+278,Monster HydroSport Super Fuel Charge,Extra Strength & Sub-Variants,Discontinued,2021,"US, UK"
+279,Monster HydroSport Super Fuel Blue Streak,Extra Strength & Sub-Variants,Discontinued,2021,US
+280,Monster Energy Call of Duty Promotional Can (Original),Promotional & Limited Editions,Discontinued,2019,"US, UK, EU"
+281,Monster Energy Call of Duty Promotional Can (Zero Sugar),Promotional & Limited Editions,Discontinued,2023,"US, UK, EU"
+282,Monster Energy Halo Infinite Promotional Can (Original),Promotional & Limited Editions,Discontinued,2020,"US, UK, EU"
+283,Monster Energy Halo Infinite Promotional Can (Zero Ultra),Promotional & Limited Editions,Discontinued,2020,"US, UK, EU"
+284,Monster Energy Apex Legends Promotional Can (Original),Promotional & Limited Editions,Discontinued,2021,"US, UK, EU"
+285,Monster Energy Apex Legends Promotional Can (Lo-Carb),Promotional & Limited Editions,Discontinued,2021,US
+286,Monster Energy Death Stranding Promotional Edition,Promotional & Limited Editions,Discontinued,2019,"Japan, US"
+287,Monster Energy MotoGP Limited Collector Can,Promotional & Limited Editions,Discontinued,2018,Europe
+288,Monster Energy UFC Limited Collector Can,Promotional & Limited Editions,Discontinued,2019,US
+289,Monster Energy PBR (Professional Bull Riders) Edition,Promotional & Limited Editions,Discontinued,2017,US
+290,Monster Energy NASCAR Cup Series Edition,Promotional & Limited Editions,Discontinued,2017,US
+291,Monster Energy X Games Limited Edition,Promotional & Limited Editions,Discontinued,2016,US
+292,Monster Energy Supercross Limited Edition,Promotional & Limited Editions,Discontinued,2018,US
+293,Monster Energy DUB Edition — Original,Promotional & Limited Editions,Discontinued,2012,US
+294,Monster Energy DUB Edition — Mad Dog,Promotional & Limited Editions,Discontinued,2014,US
+295,Monster Energy DUB Edition — Baller's Blend,Promotional & Limited Editions,Discontinued,2014,US
+296,Monster Energy Juice — Strawberry Lemonade (2026 Release),Promotional & Limited Editions,Running,2026,US
+297,"Monster Ultra — Red, White & Blue Razz (2026 Release)",Promotional & Limited Editions,Running,2026,US
+298,Monster Ultra — Punk Punch (2026 Release),Promotional & Limited Editions,Running,2026,US
+299,Monster Ultra — Wild Passion (2026 Release),Promotional & Limited Editions,Running,2026,US
+300,Monster Energy — Vanilla Shot Zero Sugar (2026 Release),Promotional & Limited Editions,Running,2026,US
+301,Monster Energy — Strawberry Shot Zero Sugar (2026 Release),Promotional & Limited Editions,Running,2026,US
+302,Java Monster — Killer Brew Triple Shot Loca Moca (2025),Promotional & Limited Editions,Running,2025,"US, Canada"
+303,Java Monster — Killer Brew Triple Shot Mean Bean (2025),Promotional & Limited Editions,Running,2025,"US, Canada"
+304,Java Monster — Dubai Chocolate (2026 Release),Promotional & Limited Editions,Running,2026,US
+305,Monster Energy — Full Throttle Zero Sugar (UK/EU Release),Promotional & Limited Editions,Running,2025,"UK, Europe"

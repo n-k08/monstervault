@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Globe, Clock, Sparkles } from 'lucide-react';
-import { catalogueAudit } from '../data/catalogueAudit';
+import { catalogueAudit, isLimitedProduct } from '../data/catalogueAudit';
 import MonsterCard from '../components/collection/MonsterCard';
 import { useCollection } from '../context/CollectionContext';
 import type { MonsterProduct } from '../types/monster';
@@ -20,7 +20,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
   );
   const current = allProducts.filter(p => !p.discontinued);
   const historical = allProducts.filter(p => p.historical);
-  const limited = allProducts.filter(p => p.limitedEdition);
+  const limited = allProducts.filter(isLimitedProduct);
 
   const displayList = filter === 'current'
     ? current
@@ -78,6 +78,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
             ['Limited editions', catalogueAudit.limitedEditions],
             ['Historical', catalogueAudit.historical],
             ['Need verification', catalogueAudit.needsVerification],
+            ['Provided CSV rows', catalogueAudit.csvSourceRows],
           ].map(([label, count]) => (
             <div key={label} className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
               <span className="block text-[9px] uppercase font-bold tracking-wider text-gray-500">{label}</span>
@@ -88,6 +89,7 @@ export default function Worldwide({ onOpenDetail }: Props) {
         <p className="text-[11px] text-gray-400">
           {catalogueAudit.missingImages} records have no verified product photograph and use a custom can placeholder.
           {` ${catalogueAudit.regional} records list multiple regions.`}
+          {` ${catalogueAudit.csvSourcedProducts} catalogue products represent ${catalogueAudit.csvSourceRows} rows from the supplied CSV; ${catalogueAudit.csvLimitedRows} CSV rows are labelled promotional, athlete, or limited. CSV claims are unverified.`}
         </p>
         <details className="text-[11px] text-gray-400">
           <summary className="cursor-pointer font-bold text-gray-300">Counts by category and region</summary>
@@ -107,9 +109,11 @@ export default function Worldwide({ onOpenDetail }: Props) {
           <p className="mt-2">
             Official US, UK and India product pages were attempted as primary sources, but automated access returned HTTP 403.
             The SEC filing index was also attempted but could not be retrieved. The general Monster Energy reference was accessible
-            as a high-level discovery source, not individual product evidence. Product claims and current market availability remain
-            unverified in this run. No claim is made that this is a complete historical catalogue.
+            as a high-level discovery source, not individual product evidence. The supplied worldwide-flavours CSV is included as a
+            discovery source, but its product, date, and country claims were not independently corroborated. Product claims and current
+            market availability remain unverified in this run. No claim is made that this is a complete historical catalogue.
           </p>
+          <p className="mt-2">CSV source file: monster_energy_flavors_worldwide.csv</p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             {catalogueAudit.sourceUrls.map(url => <li key={url}><a href={url} target="_blank" rel="noreferrer" className="text-blue-300 hover:underline break-all">{url}</a></li>)}
           </ul>

@@ -132,7 +132,13 @@ export default function Dashboard({ onNavigate, onOpenDetail, onOpenAddCan }: Pr
                 className="cursor-pointer flex flex-col items-center gap-2 p-3 rounded-2xl border border-white/[0.04] hover:border-[#FBBF24]/30 bg-white/[0.015] hover:bg-white/[0.04] transition group"
               >
                 <div className="opacity-70 group-hover:opacity-100 transition-opacity">
-                  <MonsterCanVisual canColor={p.canColor} name={p.name} size="sm" />
+                  <MonsterCanVisual
+                    canColor={p.canColor}
+                    name={p.name}
+                    productId={p.id}
+                    catalogueImage={p.image}
+                    size="sm"
+                  />
                 </div>
                 <div className="text-center w-full mt-0.5">
                   <span className="text-[8px] font-extrabold uppercase tracking-wider text-gray-500 block truncate">

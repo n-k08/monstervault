@@ -8,6 +8,7 @@ import Badge from '../ui/Badge';
 import StarRating from '../ui/StarRating';
 import { compressImage } from '../../hooks/useImageStorage';
 import { fireCanCollectedConfetti } from '../../utils/confetti';
+import { useProductImage } from '../../context/ImageLibraryContext';
 
 interface Props {
   product: MonsterProduct | null;
@@ -33,6 +34,7 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
   const [newLocation, setNewLocation] = useState('');
   const [confirmDelete, setConfirmDelete] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const catalogueImage = useProductImage(product?.id, product?.image);
 
   if (!product) return null;
 
@@ -123,6 +125,8 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
                 <MonsterCanVisual
                   canColor={product.canColor}
                   name={product.name}
+                  productId={product.id}
+                  catalogueImage={catalogueImage}
                   size="lg"
                   collected={isCollected}
                   personalImage={item?.personalImage}
@@ -209,7 +213,7 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
               <p className="text-[11px] text-gray-300">
                 {product.verificationStatus ?? 'Verification status not recorded'}
                 {' · '}
-                {product.image && product.imageStatus !== 'missing'
+                {catalogueImage
                   ? 'Product image available'
                   : 'Product image missing; showing a colour-coded placeholder'}
               </p>
@@ -217,6 +221,17 @@ export default function FlavourDetailModal({ product, onClose }: Props) {
                 <p key={`${edition.name}-${edition.region}`} className="text-[11px] text-gray-400">
                   Can artwork: {edition.name} ({edition.region}{edition.year ? `, ${edition.year}` : ''})
                 </p>
+              ))}
+              {product.sourceRecords?.map(record => (
+                <div key={record.row} className="rounded-lg border border-white/[0.05] bg-white/[0.02] p-2 text-[11px] text-gray-400">
+                  <p className="font-semibold text-gray-300">
+                    Provided CSV · row {record.row}: {record.name}
+                  </p>
+                  <p>
+                    {record.category} · {record.year ?? 'Year unknown'} · {record.country} · {record.status}
+                  </p>
+                  <p>{record.description}</p>
+                </div>
               ))}
               {(product.sourceUrls?.length ? product.sourceUrls : product.referenceUrl ? [product.referenceUrl] : []).map(url => (
                 <a

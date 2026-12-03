@@ -10,7 +10,7 @@ interface Props {
 }
 
 export default function AccountModal({ onClose }: Props) {
-  const { configured, loading, user, signIn, signUp, signOut, sendPasswordReset, updatePassword } = useAuth();
+  const { configured, loading, user, isAdmin, signIn, signUp, signOut, sendPasswordReset, updatePassword } = useAuth();
   const { syncStatus, syncError, retryCloudSync } = useCollection();
   const [mode, setMode] = useState<AccountMode>('sign-in');
   const [email, setEmail] = useState('');
@@ -116,6 +116,11 @@ export default function AccountModal({ onClose }: Props) {
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
               <p className="text-[10px] font-bold uppercase tracking-wider text-gray-500">Signed in as</p>
               <p className="mt-1 break-all text-sm font-semibold text-white">{user.email}</p>
+              {isAdmin && (
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-[#39FF14]/25 bg-[#39FF14]/10 px-2 py-1 text-[9px] font-black text-[#39FF14]">
+                  <ShieldCheck size={11} /> ADMIN
+                </span>
+              )}
             </div>
             <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] p-3 text-xs">
               <span className="text-gray-400">Cloud backup status: </span>

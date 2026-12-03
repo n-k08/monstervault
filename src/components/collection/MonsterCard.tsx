@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Check, Plus } from 'lucide-react';
+import { Check, Edit3, EyeOff, Plus, Trash2 } from 'lucide-react';
 import type { MonsterProduct } from '../../types/monster';
 import { useCollection } from '../../context/CollectionContext';
 import MonsterCanVisual from './MonsterCanVisual';
@@ -10,10 +10,20 @@ import { fireCanCollectedConfetti } from '../../utils/confetti';
 interface Props {
   product: MonsterProduct;
   onClick: (product: MonsterProduct) => void;
+  onEditCatalogueProduct?: (product: MonsterProduct) => void;
+  onHideCatalogueProduct?: (product: MonsterProduct) => void;
+  onDeleteCatalogueProduct?: (product: MonsterProduct) => void;
   index?: number;
 }
 
-export default function MonsterCard({ product, onClick, index = 0 }: Props) {
+export default function MonsterCard({
+  product,
+  onClick,
+  onEditCatalogueProduct,
+  onHideCatalogueProduct,
+  onDeleteCatalogueProduct,
+  index = 0,
+}: Props) {
   const { getItem, markCollected, removeFromCollection } = useCollection();
   const item = getItem(product.id);
   const isCollected = !!item?.isCollected;
@@ -69,17 +79,61 @@ export default function MonsterCard({ product, onClick, index = 0 }: Props) {
       <div className="flex items-center justify-between gap-2 mb-3 relative z-10">
         <Badge label={getBadgeLabel()} variant={getBadgeVariant()} />
 
-        <button
-          onClick={handleToggleCollect}
-          title={isCollected ? 'Remove from vault' : 'Mark as collected'}
-          className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all ${
-            isCollected
-              ? 'bg-[#39FF14] text-black shadow-md shadow-[#39FF14]/30 scale-105'
-              : 'bg-white/[0.04] text-gray-400 hover:text-white hover:bg-white/[0.1] border border-white/[0.08]'
-          }`}
-        >
-          {isCollected ? <Check size={14} strokeWidth={3} /> : <Plus size={14} />}
-        </button>
+        <div className="flex items-center gap-1">
+          {onEditCatalogueProduct && (
+            <button
+              type="button"
+              onClick={event => {
+                event.stopPropagation();
+                onEditCatalogueProduct(product);
+              }}
+              title="Edit shared catalogue product"
+              aria-label={`Edit ${product.name}`}
+              className="flex h-7 w-7 items-center justify-center rounded-xl border border-[#39FF14]/20 bg-[#39FF14]/[0.05] text-[#a6ff96] transition hover:border-[#39FF14]/50 hover:bg-[#39FF14]/15"
+            >
+              <Edit3 size={13} />
+            </button>
+          )}
+          {onHideCatalogueProduct && (
+            <button
+              type="button"
+              onClick={event => {
+                event.stopPropagation();
+                onHideCatalogueProduct(product);
+              }}
+              title="Hide for future use"
+              aria-label={`Hide ${product.name}`}
+              className="flex h-7 w-7 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/[0.05] text-amber-300 transition hover:border-amber-400/50 hover:bg-amber-500/15"
+            >
+              <EyeOff size={13} />
+            </button>
+          )}
+          {onDeleteCatalogueProduct && (
+            <button
+              type="button"
+              onClick={event => {
+                event.stopPropagation();
+                onDeleteCatalogueProduct(product);
+              }}
+              title="Remove from shared catalogue"
+              aria-label={`Remove ${product.name} from shared catalogue`}
+              className="flex h-7 w-7 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/[0.06] text-red-300 transition hover:border-red-400/50 hover:bg-red-500/15 hover:text-red-200"
+            >
+              <Trash2 size={13} />
+            </button>
+          )}
+          <button
+            onClick={handleToggleCollect}
+            title={isCollected ? 'Remove from vault' : 'Mark as collected'}
+            className={`w-7 h-7 rounded-xl flex items-center justify-center transition-all ${
+              isCollected
+                ? 'bg-[#39FF14] text-black shadow-md shadow-[#39FF14]/30 scale-105'
+                : 'bg-white/[0.04] text-gray-400 hover:text-white hover:bg-white/[0.1] border border-white/[0.08]'
+            }`}
+          >
+            {isCollected ? <Check size={14} strokeWidth={3} /> : <Plus size={14} />}
+          </button>
+        </div>
       </div>
 
       {/* Can Visual */}
@@ -87,6 +141,8 @@ export default function MonsterCard({ product, onClick, index = 0 }: Props) {
         <MonsterCanVisual
           canColor={product.canColor}
           name={product.name}
+          productId={product.id}
+          catalogueImage={product.image}
           size="md"
           collected={isCollected}
           personalImage={item?.personalImage}

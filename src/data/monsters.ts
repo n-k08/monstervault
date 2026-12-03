@@ -1,5 +1,7 @@
 import type { MonsterProduct } from '../types/monster';
 import { expandedMonsterProducts } from './expandedMonsters';
+import { mergeWorldwideCsvProducts } from './worldwideMonsterCsv';
+import { autoMatchedProductImages } from './autoMatchedProductImages';
 
 const existingMonsterProducts: MonsterProduct[] = [
   // ========== INDIA AVAILABLE ==========
@@ -724,7 +726,59 @@ const normalizedExistingProducts = existingMonsterProducts.map(product => ({
   canEditions: canEditionsByProduct[product.id] ?? [],
 }));
 
-export const monsterProducts: MonsterProduct[] = [
+const catalogueSourceProducts = [
   ...normalizedExistingProducts,
   ...expandedMonsterProducts,
-];
+].map(product => {
+  const imageAssignment = autoMatchedProductImages[product.id];
+  if (product.image || !imageAssignment) return product;
+  return {
+    ...product,
+    image: imageAssignment.primary,
+    imageStatus: 'available' as const,
+  };
+});
+
+const mergedMonsterProducts = mergeWorldwideCsvProducts(catalogueSourceProducts);
+
+export const monsterProductIdAliases = mergedMonsterProducts.reduce<Record<string, string>>(
+  (aliases, product) => {
+    for (const source of product.sourceRecords ?? []) {
+      const sourceId = `monster-csv-${source.row}`;
+      if (sourceId !== product.id) aliases[sourceId] = product.id;
+    }
+    return aliases;
+  },
+  {},
+);
+
+export const monsterProducts: MonsterProduct[] = mergedMonsterProducts.map(product => {
+  const imageAssignment = autoMatchedProductImages[product.id];
+  if (!imageAssignment) return product;
+
+  const primaryImage = product.image ?? imageAssignment.primary;
+  const alternateImages = [
+    ...(product.image && product.image !== imageAssignment.primary
+      ? [{ image: imageAssignment.primary, name: imageAssignment.primaryLabel }]
+      : []),
+    ...imageAssignment.alternates,
+  ].filter(alternate => alternate.image !== primaryImage);
+  const existingEditionImages = new Set(
+    (product.canEditions ?? []).map(edition => edition.image).filter((image): image is string => Boolean(image)),
+  );
+  const newEditions = alternateImages
+    .filter(alternate => !existingEditionImages.has(alternate.image))
+    .map(alternate => ({
+      name: `${alternate.name} alternate can artwork`,
+      year: null,
+      region: 'Unknown',
+      image: alternate.image,
+    }));
+
+  return {
+    ...product,
+    image: primaryImage,
+    imageStatus: 'available',
+    canEditions: [...(product.canEditions ?? []), ...newEditions],
+  };
+});

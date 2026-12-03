@@ -34,6 +34,8 @@ export default function CollectionShelf({ products, viewMode, onCanClick }: Prop
                   <MonsterCanVisual
                     canColor={p.canColor}
                     name={p.name}
+                    productId={p.id}
+                    catalogueImage={p.image}
                     size="sm"
                     collected={isCollected}
                     personalImage={item?.personalImage}
@@ -95,6 +97,8 @@ export default function CollectionShelf({ products, viewMode, onCanClick }: Prop
                       <MonsterCanVisual
                         canColor={p.canColor}
                         name={p.name}
+                        productId={p.id}
+                        catalogueImage={p.image}
                         size="md"
                         collected={isCollected}
                         personalImage={item?.personalImage}
@@ -158,6 +162,8 @@ export default function CollectionShelf({ products, viewMode, onCanClick }: Prop
             <MonsterCanVisual
               canColor={p.canColor}
               name={p.name}
+              productId={p.id}
+              catalogueImage={p.image}
               size="md"
               collected={isCollected}
               personalImage={item?.personalImage}

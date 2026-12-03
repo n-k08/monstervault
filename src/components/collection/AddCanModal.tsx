@@ -182,6 +182,8 @@ export default function AddCanModal({ isOpen, onClose, preselectedProduct }: Pro
                 <MonsterCanVisual
                   canColor={selectedProduct.canColor}
                   name={selectedProduct.name}
+                  productId={selectedProduct.id}
+                  catalogueImage={selectedProduct.image}
                   size="md"
                   collected={true}
                   personalImage={previewImage}

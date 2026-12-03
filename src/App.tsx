@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Sidebar from './components/layout/Sidebar';
 import Header from './components/layout/Header';
@@ -15,13 +15,48 @@ import CollectionWall from './pages/CollectionWall';
 import Stats from './pages/Stats';
 import Achievements from './pages/Achievements';
 import Settings from './pages/Settings';
+import Updates from './pages/Updates';
 import type { MonsterProduct } from './types/monster';
+import { useAuth } from './context/AuthContext';
+
+const ImageManager = lazy(() => import('./pages/ImageManager'));
+
+const routes = new Set([
+  '/',
+  '/collection',
+  '/explore',
+  '/india',
+  '/worldwide',
+  '/wall',
+  '/stats',
+  '/achievements',
+  '/settings',
+  '/updates',
+  '/admin/image-manager',
+]);
+
+function currentRoute(): string {
+  return routes.has(window.location.pathname) ? window.location.pathname : '/';
+}
 
 export default function App() {
-  const [page, setPage] = useState('/');
+  const { isAdmin, loading: authLoading } = useAuth();
+  const [page, setPageState] = useState(currentRoute);
   const [selectedProduct, setSelectedProduct] = useState<MonsterProduct | null>(null);
   const [isAddCanOpen, setIsAddCanOpen] = useState(false);
   const [isAccountOpen, setIsAccountOpen] = useState(false);
+
+  const setPage = useCallback((path: string) => {
+    const nextPath = routes.has(path) ? path : '/';
+    if (window.location.pathname !== nextPath) window.history.pushState(null, '', nextPath);
+    setPageState(nextPath);
+  }, []);
+
+  useEffect(() => {
+    const syncRoute = () => setPageState(currentRoute());
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, []);
 
   const openDetail = (p: MonsterProduct) => setSelectedProduct(p);
   const closeDetail = () => setSelectedProduct(null);
@@ -64,7 +99,33 @@ export default function App() {
       case '/achievements':
         return <Achievements />;
       case '/settings':
-        return <Settings />;
+        return <Settings onNavigate={setPage} />;
+      case '/updates':
+        return <Updates />;
+      case '/admin/image-manager':
+        if (authLoading) {
+          return <div className="p-8 text-center text-xs text-gray-400">Checking admin access…</div>;
+        }
+        if (!isAdmin) {
+          return (
+            <div className="mx-auto max-w-xl rounded-2xl border border-red-500/20 bg-red-500/[0.05] p-8 text-center">
+              <h1 className="text-lg font-black text-white">Admin access required</h1>
+              <p className="mt-2 text-sm text-gray-400">Sign in with the authorized Monster Vault admin account to manage can images.</p>
+              <button
+                type="button"
+                onClick={() => setPage('/settings')}
+                className="mt-5 rounded-xl border border-white/10 px-4 py-2 text-xs font-bold text-gray-200 hover:bg-white/[0.06]"
+              >
+                BACK TO SETTINGS
+              </button>
+            </div>
+          );
+        }
+        return (
+          <Suspense fallback={<div className="p-8 text-center text-xs text-gray-400">Loading Image Manager...</div>}>
+            <ImageManager />
+          </Suspense>
+        );
       default:
         return (
           <Dashboard

@@ -4,8 +4,10 @@ import { Settings as SettingsIcon, Download, Upload, Trash2, Moon, Sun, AlertTri
 import { useCollection } from '../context/CollectionContext';
 import Toast from '../components/ui/Toast';
 import { generateJSONBackup, generateCSVExport, validateAndParseBackup, triggerDownload } from '../utils/exportImport';
+import { useAuth } from '../context/AuthContext';
 
-export default function Settings() {
+export default function Settings({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const { isAdmin } = useAuth();
   const {
     collection,
     customProducts,
@@ -81,6 +83,23 @@ export default function Settings() {
           Manage local backups, display modes, and offline storage preferences
         </p>
       </motion.div>
+
+      {isAdmin && (
+        <button
+          type="button"
+          onClick={() => onNavigate('/admin/image-manager')}
+          className="flex w-full items-center gap-3 rounded-2xl border border-[#39FF14]/20 bg-[#39FF14]/[0.04] p-4 text-left transition hover:border-[#39FF14]/40 hover:bg-[#39FF14]/[0.08]"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#39FF14]/10 text-[#39FF14]">
+            <ImageIcon size={20} />
+          </div>
+          <div className="flex-1">
+            <h2 className="text-sm font-bold text-white">Image Pairing Manager</h2>
+            <p className="mt-0.5 text-xs text-gray-400">Import can images, pair them with products, and back up your image library.</p>
+          </div>
+          <span className="text-xs font-black text-[#39FF14]">OPEN</span>
+        </button>
+      )}
 
       {/* Display Theme */}
       <section

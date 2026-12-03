@@ -28,7 +28,10 @@ const maxReleaseYear = new Date().getFullYear();
 interface Props {
   isOpen: boolean;
   onClose: () => void;
-  onSave: (product: MonsterProduct) => void;
+  onSave: (product: MonsterProduct) => void | Promise<void>;
+  catalogueScope?: 'personal' | 'shared';
+  initialProduct?: MonsterProduct | null;
+  mode?: 'add' | 'edit';
 }
 
 function createId() {
@@ -37,18 +40,28 @@ function createId() {
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`}`;
 }
 
-export default function AddCustomFlavorModal({ isOpen, onClose, onSave }: Props) {
-  const [name, setName] = useState('');
-  const [flavor, setFlavor] = useState('');
-  const [category, setCategory] = useState<Category>('Other');
-  const [family, setFamily] = useState('');
-  const [region, setRegion] = useState('');
-  const [aliases, setAliases] = useState('');
-  const [year, setYear] = useState('');
-  const [color, setColor] = useState('#39FF14');
-  const [discontinued, setDiscontinued] = useState(false);
-  const [limitedEdition, setLimitedEdition] = useState(false);
+export default function AddCustomFlavorModal({
+  isOpen,
+  onClose,
+  onSave,
+  catalogueScope = 'personal',
+  initialProduct = null,
+  mode = 'add',
+}: Props) {
+  const [name, setName] = useState(initialProduct?.name ?? '');
+  const [flavor, setFlavor] = useState(initialProduct?.flavorProfile ?? '');
+  const [category, setCategory] = useState<Category>(initialProduct?.category ?? 'Other');
+  const [family, setFamily] = useState(initialProduct?.productFamily ?? '');
+  const [region, setRegion] = useState(initialProduct?.regions?.length
+    ? initialProduct.regions.join(', ')
+    : initialProduct?.region ?? '');
+  const [aliases, setAliases] = useState(initialProduct?.aliases.join(', ') ?? '');
+  const [year, setYear] = useState(String(initialProduct?.releaseYear ?? initialProduct?.yearIntroduced ?? ''));
+  const [color, setColor] = useState(initialProduct?.canColor.main ?? '#39FF14');
+  const [discontinued, setDiscontinued] = useState(Boolean(initialProduct?.discontinued || initialProduct?.historical));
+  const [limitedEdition, setLimitedEdition] = useState(initialProduct?.limitedEdition ?? false);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
   const reset = () => {
     setName('');
@@ -69,7 +82,7 @@ export default function AddCustomFlavorModal({ isOpen, onClose, onSave }: Props)
     onClose();
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const trimmedName = name.trim();
     const trimmedFlavor = flavor.trim() || 'Flavour details not provided';
@@ -86,37 +99,60 @@ export default function AddCustomFlavorModal({ isOpen, onClose, onSave }: Props)
 
     const regions = region.split(',').map(value => value.trim()).filter(Boolean);
     const product: MonsterProduct = {
-      id: createId(),
+      ...initialProduct,
+      id: initialProduct?.id ?? createId(),
       name: trimmedName,
-      brand: 'Monster Energy',
+      brand: initialProduct?.brand ?? 'Monster Energy',
       category,
       flavorProfile: trimmedFlavor,
-      description: 'Added to your personal catalogue. Product details and market availability have not been independently verified.',
-      countryAvailability: discontinued ? 'Discontinued' : 'Unknown',
-      availabilityStatus: 'User-added; official release and regional availability not verified',
-      canColor: { main: color, accent: '#D5D9DE', claw: color, pattern: 'glossy' },
-      sugarType: 'Unknown',
+      description: initialProduct?.description ?? (catalogueScope === 'shared'
+        ? 'Added to the shared Monster Vault catalogue. Product details and market availability have not been independently verified.'
+        : 'Added to your personal catalogue. Product details and market availability have not been independently verified.'),
+      countryAvailability: discontinued
+        ? 'Discontinued'
+        : initialProduct?.countryAvailability === 'Discontinued'
+          ? 'Unknown'
+          : initialProduct?.countryAvailability ?? 'Unknown',
+      availabilityStatus: initialProduct?.availabilityStatus ?? (catalogueScope === 'shared'
+        ? 'User-added to shared catalogue; official release and regional availability not verified'
+        : 'User-added; official release and regional availability not verified'),
+      canColor: {
+        main: color,
+        accent: initialProduct?.canColor.accent ?? '#D5D9DE',
+        claw: color,
+        pattern: initialProduct?.canColor.pattern ?? 'glossy',
+      },
+      sugarType: initialProduct?.sugarType ?? 'Unknown',
       limitedEdition,
       discontinued,
-      yearIntroduced: releaseYear,
+      yearIntroduced: releaseYear ?? initialProduct?.yearIntroduced ?? null,
       region: regions.length ? regions.join(', ') : 'Unknown',
       aliases: aliases.split(',').map(value => value.trim()).filter(Boolean),
       productFamily: family.trim() || category,
       regions,
-      releaseYear,
-      discontinuedYear: null,
-      editionName: limitedEdition ? trimmedName : null,
-      canDesign: null,
-      sourceUrls: [],
-      verificationStatus: 'User-added; not verified against an official source',
+      releaseYear: releaseYear ?? initialProduct?.releaseYear ?? null,
+      discontinuedYear: discontinued ? initialProduct?.discontinuedYear ?? null : null,
+      editionName: limitedEdition ? initialProduct?.editionName ?? trimmedName : null,
+      canDesign: initialProduct?.canDesign ?? null,
+      sourceUrls: initialProduct?.sourceUrls ?? [],
+      verificationStatus: initialProduct?.verificationStatus ?? (catalogueScope === 'shared'
+        ? 'User-added to shared catalogue; not verified against an official source'
+        : 'User-added; not verified against an official source'),
       historical: discontinued,
-      image: null,
-      imageStatus: 'missing',
+      image: initialProduct?.image ?? null,
+      imageStatus: initialProduct?.imageStatus ?? 'missing',
     };
 
-    onSave(product);
-    reset();
-    onClose();
+    setSaving(true);
+    try {
+      await onSave(product);
+      reset();
+      onClose();
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : 'Unable to save this flavour.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -145,9 +181,15 @@ export default function AddCustomFlavorModal({ isOpen, onClose, onSave }: Props)
             <button onClick={handleClose} aria-label="Close" className="absolute right-4 top-4 rounded-lg p-2 text-gray-400 hover:bg-white/10 hover:text-white">
               <X size={18} />
             </button>
-            <h2 id="add-flavour-title" className="pr-10 text-lg font-black text-white">ADD A MISSING FLAVOUR</h2>
+            <h2 id="add-flavour-title" className="pr-10 text-lg font-black text-white">
+              {mode === 'edit' ? 'EDIT SHARED CATALOGUE PRODUCT' : catalogueScope === 'shared' ? 'ADD SHARED CATALOGUE PRODUCT' : 'ADD A MISSING FLAVOUR'}
+            </h2>
             <p className="mt-1 text-xs leading-relaxed text-gray-400">
-              Add a can that isn’t listed. It will be saved to your personal catalogue, not presented as an officially verified release.
+              {mode === 'edit'
+                ? 'Edit this product for every user. Its stable product ID and existing collection records will be preserved.'
+                : catalogueScope === 'shared'
+                ? 'Add a flavour for every Monster Vault user. Changes are saved to the shared catalogue; details are not presented as officially verified.'
+                : 'Add a can that isn’t listed. It will be saved to your personal catalogue, not presented as an officially verified release.'}
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-3">
@@ -202,8 +244,8 @@ export default function AddCustomFlavorModal({ isOpen, onClose, onSave }: Props)
               {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
               <div className="flex justify-end gap-2 pt-1">
                 <button type="button" onClick={handleClose} className="rounded-xl border border-white/10 px-4 py-2.5 text-xs font-bold text-gray-300 hover:bg-white/[0.05]">CANCEL</button>
-                <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#39FF14] px-4 py-2.5 text-xs font-black text-black hover:brightness-110">
-                  <Plus size={14} /> ADD TO MY CATALOGUE
+                <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#39FF14] px-4 py-2.5 text-xs font-black text-black hover:brightness-110 disabled:cursor-wait disabled:opacity-60">
+                  <Plus size={14} /> {saving ? 'SAVING…' : mode === 'edit' ? 'SAVE FOR ALL USERS' : catalogueScope === 'shared' ? 'ADD FOR ALL USERS' : 'ADD TO MY CATALOGUE'}
                 </button>
               </div>
             </form>

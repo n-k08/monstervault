@@ -1,11 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isMonsterVaultAdminEmail } from '../lib/admin';
 
 interface AuthContextValue {
   configured: boolean;
   loading: boolean;
   user: User | null;
+  isAdmin: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (email: string, password: string) => Promise<{ confirmationRequired: boolean }>;
   signOut: () => Promise<void>;
@@ -74,16 +76,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) throw error;
   }, []);
 
+  const user = session?.user ?? null;
   const value = useMemo<AuthContextValue>(() => ({
     configured: isSupabaseConfigured,
     loading,
-    user: session?.user ?? null,
+    user,
+    isAdmin: isMonsterVaultAdminEmail(user?.email),
     signIn,
     signUp,
     signOut,
     sendPasswordReset,
     updatePassword,
-  }), [loading, session, signIn, signUp, signOut, sendPasswordReset, updatePassword]);
+  }), [loading, user, signIn, signUp, signOut, sendPasswordReset, updatePassword]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

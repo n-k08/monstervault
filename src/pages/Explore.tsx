@@ -6,6 +6,7 @@ import SearchInput from '../components/filters/SearchInput';
 import AddCustomFlavorModal from '../components/collection/AddCustomFlavorModal';
 import { useCollection } from '../context/CollectionContext';
 import type { MonsterProduct } from '../types/monster';
+import { useAuth } from '../context/AuthContext';
 
 interface Props {
   onOpenDetail: (p: MonsterProduct) => void;
@@ -15,7 +16,8 @@ export default function Explore({ onOpenDetail }: Props) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [isAddFlavorOpen, setIsAddFlavorOpen] = useState(false);
-  const { getAllProducts, addCustomProduct } = useCollection();
+  const { getAllProducts, addCatalogueProduct } = useCollection();
+  const { isAdmin } = useAuth();
   const allProducts = getAllProducts();
   const categories = useMemo(
     () => ['All', ...new Set(allProducts.map(product => product.category))],
@@ -57,20 +59,22 @@ export default function Explore({ onOpenDetail }: Props) {
       {/* Search Input */}
       <SearchInput value={search} onChange={setSearch} />
 
-      <section className="flex flex-col gap-3 rounded-2xl border border-[#39FF14]/20 bg-[#39FF14]/[0.035] p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-sm font-black text-white">CAN’T FIND A FLAVOUR?</h2>
-          <p className="mt-1 text-[11px] text-gray-400">
-            Add a personal catalogue entry, such as Mariposa. User-added details stay marked unverified.
-          </p>
-        </div>
-        <button
-          onClick={() => setIsAddFlavorOpen(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#39FF14] px-4 py-2.5 text-xs font-black text-black transition hover:brightness-110"
-        >
-          <Plus size={15} strokeWidth={3} /> ADD MISSING FLAVOUR
-        </button>
-      </section>
+      {isAdmin && (
+        <section className="flex flex-col gap-3 rounded-2xl border border-[#39FF14]/20 bg-[#39FF14]/[0.035] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-sm font-black text-white">CAN’T FIND A FLAVOUR?</h2>
+            <p className="mt-1 text-[11px] text-gray-400">
+              Add a missing flavour to the shared catalogue. New entries are marked unverified.
+            </p>
+          </div>
+          <button
+            onClick={() => setIsAddFlavorOpen(true)}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#39FF14] px-4 py-2.5 text-xs font-black text-black transition hover:brightness-110"
+          >
+            <Plus size={15} strokeWidth={3} /> ADD MISSING FLAVOUR
+          </button>
+        </section>
+      )}
 
       {/* Category Pills with Counts */}
       <div className="flex gap-2 flex-wrap">
@@ -125,15 +129,18 @@ export default function Explore({ onOpenDetail }: Props) {
           ))}
         </div>
       )}
-      <AddCustomFlavorModal
-        isOpen={isAddFlavorOpen}
-        onClose={() => setIsAddFlavorOpen(false)}
-        onSave={product => {
-          addCustomProduct(product);
+      {isAdmin && (
+        <AddCustomFlavorModal
+          isOpen={isAddFlavorOpen}
+          onClose={() => setIsAddFlavorOpen(false)}
+          catalogueScope="shared"
+          onSave={async product => {
+          await addCatalogueProduct(product);
           setSelectedCategory('All');
           setSearch(product.name);
         }}
-      />
+        />
+      )}
     </div>
   );
 }

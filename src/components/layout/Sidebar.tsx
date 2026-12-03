@@ -1,5 +1,6 @@
-import { Home, Grid3X3, Compass, Flag, Globe, BarChart3, Trophy, Settings, Zap } from 'lucide-react';
+import { Home, Grid3X3, Compass, Flag, Globe, BarChart3, Trophy, Settings, Zap, Image, History } from 'lucide-react';
 import { useCollection } from '../../context/CollectionContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface Props {
   currentPage: string;
@@ -8,6 +9,7 @@ interface Props {
 
 export default function Sidebar({ currentPage, onNavigate }: Props) {
   const { getTotalCollected, achievements, getItem, getAllProducts } = useCollection();
+  const { isAdmin } = useAuth();
   const allProducts = getAllProducts();
 
   const totalCollected = getTotalCollected();
@@ -35,6 +37,7 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
     { label: 'Worldwide Vault', icon: Globe, path: '/worldwide' },
     { label: 'Monster Wall', icon: Zap, path: '/wall' },
     { label: 'Analytics', icon: BarChart3, path: '/stats' },
+    { label: 'Catalogue Updates', icon: History, path: '/updates' },
     {
       label: 'Achievements',
       icon: Trophy,
@@ -42,6 +45,7 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
       badge: unlockedAchievements > 0 ? `${unlockedAchievements}` : undefined,
     },
     { label: 'Settings', icon: Settings, path: '/settings' },
+    ...(isAdmin ? [{ label: 'Image Manager', icon: Image, path: '/admin/image-manager' }] : []),
   ];
 
   return (
@@ -65,6 +69,14 @@ export default function Sidebar({ currentPage, onNavigate }: Props) {
               INDIA EDITION
             </span>
           </div>
+          <a
+            href="https://tierlist.beastvault.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 inline-block text-[9px] font-bold tracking-wider text-[#95FF3B] hover:underline"
+          >
+            BEASTVAULT CATALOG
+          </a>
         </div>
       </div>
 

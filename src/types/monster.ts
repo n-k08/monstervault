@@ -66,6 +66,18 @@ export interface MonsterProduct {
   historical?: boolean;
   imageStatus?: 'available' | 'missing';
   canEditions?: CanEdition[];
+  sourceRecords?: MonsterCsvSourceRecord[];
+}
+
+export interface MonsterCsvSourceRecord {
+  row: number;
+  name: string;
+  category: string;
+  status: string;
+  year: number | null;
+  country: string;
+  description: string;
+  sourceFile: string;
 }
 
 export interface MonsterCatalogueRecord {
@@ -94,6 +106,8 @@ export interface CanEdition {
   year: number | null;
   region: string;
   image: string | null;
+  sourceRow?: number;
+  sourceCategory?: string;
 }
 
 export interface CanInstanceEntry {
@@ -102,6 +116,14 @@ export interface CanInstanceEntry {
   location: string;
   notes?: string;
   condition?: 'Mint' | 'Slight Scratch' | 'Opened' | 'Full Can';
+}
+
+export interface MergedProductCollectionRecord {
+  sourceProductId: string;
+  collectionDate: string;
+  personalRating: number | null;
+  personalNotes: string;
+  personalImage: string | null;
 }
 
 export interface UserCollectionItem {
@@ -113,6 +135,7 @@ export interface UserCollectionItem {
   personalNotes: string;
   personalImage: string | null; // Data URL or object URL
   canEntries: CanInstanceEntry[];
+  mergedProductRecords?: MergedProductCollectionRecord[];
 }
 
 export interface Achievement {

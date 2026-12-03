@@ -85,6 +85,8 @@ export default function RecentActivity({
                 <MonsterCanVisual
                   canColor={p.canColor}
                   name={p.name}
+                  productId={p.id}
+                  catalogueImage={p.image}
                   size="sm"
                   collected={true}
                   personalImage={item?.personalImage}

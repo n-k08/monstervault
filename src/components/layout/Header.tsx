@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Moon, Sun, Menu, X, Flag, Compass, Grid3X3, Home, Globe, Zap, BarChart3, Trophy, Settings, UserRound } from 'lucide-react';
+import { Plus, Moon, Sun, Menu, X, Flag, Compass, Grid3X3, Home, Globe, Zap, BarChart3, Trophy, Settings, UserRound, Image, History } from 'lucide-react';
 import { useCollection } from '../../context/CollectionContext';
 import { useAuth } from '../../context/AuthContext';
 
@@ -19,16 +19,19 @@ const navItems = [
   { label: 'Monster Wall', icon: Zap, path: '/wall' },
   { label: 'Statistics', icon: BarChart3, path: '/stats' },
   { label: 'Achievements', icon: Trophy, path: '/achievements' },
+  { label: 'Catalogue Updates', icon: History, path: '/updates' },
   { label: 'Settings', icon: Settings, path: '/settings' },
+  { label: 'Image Manager', icon: Image, path: '/admin/image-manager' },
 ];
 
 export default function Header({ currentPage, onNavigate, onOpenAddCan, onOpenAccount }: Props) {
   const { oledMode, toggleOled, getTotalCollected, getItem, getAllProducts } = useCollection();
   const allProducts = getAllProducts();
-  const { user, configured } = useAuth();
+  const { user, configured, isAdmin } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const totalFlavours = allProducts.length;
+  const visibleNavItems = navItems.filter(item => item.path !== '/admin/image-manager' || isAdmin);
   const totalCollected = getTotalCollected();
   const overallPct = totalFlavours > 0 ? Math.round((totalCollected / totalFlavours) * 100) : 0;
 
@@ -162,7 +165,7 @@ export default function Header({ currentPage, onNavigate, onOpenAddCan, onOpenAc
 
             {/* Drawer Nav Links */}
             <nav className="flex-1 py-4 space-y-1 overflow-y-auto">
-              {navItems.map(item => {
+              {visibleNavItems.map(item => {
                 const active = currentPage === item.path;
                 return (
                   <button

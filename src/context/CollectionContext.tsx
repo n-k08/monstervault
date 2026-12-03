@@ -1,7 +1,13 @@
 import { createContext, useState, useEffect, useCallback, useMemo, useRef, type ReactNode } from 'react';
-import type { UserCollectionItem, CanInstanceEntry, Achievement, MonsterProduct } from '../types/monster';
+import type {
+  UserCollectionItem,
+  CanInstanceEntry,
+  Achievement,
+  MonsterProduct,
+} from '../types/monster';
 import { monsterProducts } from '../data/monsters';
 import { evaluateAchievements } from '../utils/achievementsEvaluator';
+import { mergeProductDetails, normalizeDuplicateProductIds } from '../utils/collectionProductMigration';
 import { useAuth } from './AuthContext';
 import { supabase } from '../lib/supabase';
 
@@ -10,6 +16,10 @@ type SyncStatus = 'local' | 'loading' | 'syncing' | 'synced' | 'error';
 interface CollectionContextType {
   collection: Record<string, UserCollectionItem>;
   customProducts: MonsterProduct[];
+  sharedCatalogueProducts: MonsterProduct[];
+  deletedCatalogueProducts: MonsterProduct[];
+  hiddenCatalogueProducts: MonsterProduct[];
+  catalogueSyncError: string | null;
   achievements: Achievement[];
   oledMode: boolean;
   syncStatus: SyncStatus;
@@ -17,6 +27,12 @@ interface CollectionContextType {
   retryCloudSync: () => void;
   getAllProducts: () => MonsterProduct[];
   addCustomProduct: (product: MonsterProduct) => void;
+  addCatalogueProduct: (product: MonsterProduct) => Promise<void>;
+  updateCatalogueProduct: (product: MonsterProduct) => Promise<void>;
+  removeCatalogueProduct: (productId: string) => Promise<void>;
+  hideCatalogueProduct: (productId: string) => Promise<void>;
+  restoreCatalogueProduct: (product: MonsterProduct) => Promise<void>;
+  isCatalogueProduct: (productId: string) => boolean;
   toggleOled: () => void;
   getItem: (productId: string) => UserCollectionItem | undefined;
   markCollected: (productId: string, date?: string, location?: string) => void;
@@ -51,7 +67,7 @@ function parseCollection(raw: string | null): Record<string, UserCollectionItem>
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      return parsed as Record<string, UserCollectionItem>;
+      return normalizeDuplicateProductIds(parsed as Record<string, UserCollectionItem>);
     }
   } catch (error) {
     console.error('Unable to read Monster Vault collection from browser storage:', error);
@@ -84,6 +100,42 @@ function parseCustomProducts(raw: string | null): MonsterProduct[] {
   }
 }
 
+function parseCatalogueRows(value: unknown): Array<{
+  id: string;
+  product: MonsterProduct;
+  isDeleted: boolean;
+  isHidden: boolean;
+}> {
+  if (!Array.isArray(value)) throw new Error('Shared catalogue response was not a list.');
+
+  return value.map((row, index) => {
+    if (!row || typeof row !== 'object') {
+      throw new Error(`Shared catalogue row ${index + 1} is invalid.`);
+    }
+
+    const record = row as Record<string, unknown>;
+    if (
+      typeof record.id !== 'string' ||
+      typeof record.is_deleted !== 'boolean' ||
+      typeof record.is_hidden !== 'boolean'
+    ) {
+      throw new Error(`Shared catalogue row ${index + 1} is missing its ID or status.`);
+    }
+
+    const [product] = parseCustomProducts(JSON.stringify([record.product]));
+    if (!product || product.id !== record.id) {
+      throw new Error(`Shared catalogue product ${record.id} is invalid or has a mismatched ID.`);
+    }
+
+    return {
+      id: record.id,
+      product,
+      isDeleted: record.is_deleted,
+      isHidden: record.is_hidden,
+    };
+  });
+}
+
 function mergeCustomProducts(...groups: MonsterProduct[][]): MonsterProduct[] {
   const products = new Map<string, MonsterProduct>();
   for (const product of groups.flat()) products.set(product.id, product);
@@ -114,6 +166,10 @@ function mergeCollections(
       personalRating: current.personalRating ?? incoming.personalRating,
       personalNotes: current.personalNotes || incoming.personalNotes,
       personalImage: current.personalImage ?? incoming.personalImage,
+      mergedProductRecords: mergeProductDetails(
+        current.mergedProductRecords,
+        incoming.mergedProductRecords
+      ),
     };
   }
   return merged;
@@ -124,7 +180,7 @@ function generateId(): string {
 }
 
 export function CollectionProvider({ children }: { children: ReactNode }) {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, isAdmin } = useAuth();
   const userId = user?.id ?? null;
   const [collection, setCollection] = useState<Record<string, UserCollectionItem>>(
     () => authLoading ? {} : loadCollection()
@@ -132,6 +188,10 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
   const [customProducts, setCustomProducts] = useState<MonsterProduct[]>(
     () => authLoading ? [] : parseCustomProducts(localStorage.getItem(CUSTOM_PRODUCTS_KEY))
   );
+  const [sharedCatalogueProducts, setSharedCatalogueProducts] = useState<MonsterProduct[]>([]);
+  const [deletedCatalogueProducts, setDeletedCatalogueProducts] = useState<MonsterProduct[]>([]);
+  const [hiddenCatalogueProducts, setHiddenCatalogueProducts] = useState<MonsterProduct[]>([]);
+  const [catalogueSyncError, setCatalogueSyncError] = useState<string | null>(null);
   const [collectionScope, setCollectionScope] = useState<string | null>(
     () => authLoading ? null : 'anonymous'
   );
@@ -146,9 +206,23 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
   const syncQueue = useRef<Promise<void>>(Promise.resolve());
   const previousUserId = useRef<string | null>(null);
   const pendingCustomMigration = useRef<string | null>(null);
+  const catalogueProductIds = useMemo(
+    () => new Set([...monsterProducts, ...sharedCatalogueProducts].map(product => product.id)),
+    [sharedCatalogueProducts]
+  );
   const allProducts = useMemo(
-    () => [...monsterProducts, ...customProducts],
-    [customProducts]
+    () => {
+      const excludedIds = new Set([
+        ...deletedCatalogueProducts,
+        ...hiddenCatalogueProducts,
+      ].map(product => product.id));
+      const products = new Map<string, MonsterProduct>();
+      for (const product of monsterProducts) products.set(product.id, product);
+      for (const product of customProducts) products.set(product.id, product);
+      for (const product of sharedCatalogueProducts) products.set(product.id, product);
+      return [...products.values()].filter(product => !excludedIds.has(product.id));
+    },
+    [customProducts, deletedCatalogueProducts, hiddenCatalogueProducts, sharedCatalogueProducts]
   );
   const achievements = useMemo(
     () => evaluateAchievements(collection, allProducts),
@@ -169,6 +243,42 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
       localStorage.setItem(userCustomProductsKey(userId), JSON.stringify(customProducts));
     }
   }, [collection, customProducts, collectionScope, authLoading, userId]);
+
+  useEffect(() => {
+    const client = supabase;
+    if (!client) return;
+    let active = true;
+
+    const loadSharedCatalogue = async () => {
+      try {
+        const { data, error } = await client
+          .from('monster_vault_catalogue_products')
+          .select('id, product, is_deleted, is_hidden');
+        if (error) throw error;
+        const rows = parseCatalogueRows(data);
+        if (!active) return;
+        setSharedCatalogueProducts(rows.filter(row => !row.isDeleted && !row.isHidden).map(row => row.product));
+        setDeletedCatalogueProducts(rows.filter(row => row.isDeleted).map(row => row.product));
+        setHiddenCatalogueProducts(rows.filter(row => !row.isDeleted && row.isHidden).map(row => row.product));
+        setCatalogueSyncError(null);
+      } catch (error) {
+        if (!active) return;
+        console.error('Unable to load shared Monster Vault catalogue products:', error);
+        setCatalogueSyncError(error instanceof Error ? error.message : 'Unable to load shared catalogue products.');
+      }
+    };
+
+    void loadSharedCatalogue();
+    const refreshOnFocus = () => { void loadSharedCatalogue(); };
+    const intervalId = window.setInterval(() => { void loadSharedCatalogue(); }, 60000);
+    window.addEventListener('focus', refreshOnFocus);
+
+    return () => {
+      active = false;
+      window.removeEventListener('focus', refreshOnFocus);
+      window.clearInterval(intervalId);
+    };
+  }, []);
 
   useEffect(() => {
     if (authLoading) {
@@ -222,7 +332,7 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
       if (error) throw error;
 
       const savedCloud = data?.collection && typeof data.collection === 'object'
-        ? data.collection as Record<string, UserCollectionItem>
+        ? normalizeDuplicateProductIds(data.collection as Record<string, UserCollectionItem>)
         : {};
       const combined = mergeCollections(mergeCollections(savedCloud, accountLocal), legacy);
       const savedCustom = Array.isArray(data?.custom_products)
@@ -310,12 +420,93 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
 
   const toggleOled = useCallback(() => setOledMode(o => !o), []);
   const getAllProducts = useCallback(() => allProducts, [allProducts]);
+  const isCatalogueProduct = useCallback(
+    (productId: string) => catalogueProductIds.has(productId),
+    [catalogueProductIds]
+  );
   const addCustomProduct = useCallback((product: MonsterProduct) => {
     setCustomProducts(previous => {
       if (previous.some(existing => existing.id === product.id)) return previous;
       return [...previous, product];
     });
   }, []);
+  const saveCatalogueProduct = useCallback(async (
+    product: MonsterProduct,
+    isDeleted: boolean,
+    isHidden: boolean,
+  ) => {
+    if (!isAdmin) throw new Error('Only the configured Monster Vault admin can change the shared catalogue.');
+    if (!supabase) throw new Error('Shared catalogue changes require the configured Supabase project.');
+
+    const { error } = await supabase
+      .from('monster_vault_catalogue_products')
+      .upsert(
+        {
+          id: product.id,
+          product,
+          is_deleted: isDeleted,
+          is_hidden: isHidden,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'id' }
+      );
+    if (error) throw new Error(`Unable to save shared catalogue product: ${error.message}`);
+
+    setSharedCatalogueProducts(previous => isDeleted || isHidden
+      ? previous.filter(item => item.id !== product.id)
+      : [...previous.filter(item => item.id !== product.id), product]);
+    setDeletedCatalogueProducts(previous => isDeleted
+      ? [...previous.filter(item => item.id !== product.id), product]
+      : previous.filter(item => item.id !== product.id));
+    setHiddenCatalogueProducts(previous => isHidden
+      ? [...previous.filter(item => item.id !== product.id), product]
+      : previous.filter(item => item.id !== product.id));
+    setCatalogueSyncError(null);
+  }, [isAdmin]);
+
+  const addCatalogueProduct = useCallback(async (product: MonsterProduct) => {
+    if (!isAdmin) throw new Error('Only the configured Monster Vault admin can change the shared catalogue.');
+    if (!supabase) throw new Error('Shared catalogue changes require the configured Supabase project.');
+    if ([...allProducts, ...deletedCatalogueProducts, ...hiddenCatalogueProducts].some(
+      existing => existing.name.trim().toLowerCase() === product.name.trim().toLowerCase()
+    )) {
+      throw new Error(`"${product.name}" is already in the catalogue.`);
+    }
+
+    await saveCatalogueProduct(product, false, false);
+  }, [allProducts, deletedCatalogueProducts, hiddenCatalogueProducts, isAdmin, saveCatalogueProduct]);
+  const updateCatalogueProduct = useCallback(async (product: MonsterProduct) => {
+    if (!isCatalogueProduct(product.id)) {
+      throw new Error('This product is not part of the shared catalogue.');
+    }
+    if ([...allProducts].some(existing =>
+      existing.id !== product.id &&
+      existing.name.trim().toLowerCase() === product.name.trim().toLowerCase()
+    )) {
+      throw new Error(`"${product.name}" is already in the catalogue.`);
+    }
+    await saveCatalogueProduct(product, false, false);
+  }, [allProducts, isCatalogueProduct, saveCatalogueProduct]);
+  const removeCatalogueProduct = useCallback(async (productId: string) => {
+    if (!isAdmin) throw new Error('Only the configured Monster Vault admin can change the shared catalogue.');
+    if (!supabase) throw new Error('Shared catalogue changes require the configured Supabase project.');
+    const product = allProducts.find(item => item.id === productId);
+    if (!product || !catalogueProductIds.has(productId)) {
+      throw new Error('This product is not part of the shared catalogue.');
+    }
+
+    await saveCatalogueProduct(product, true, false);
+  }, [allProducts, catalogueProductIds, isAdmin, saveCatalogueProduct]);
+  const hideCatalogueProduct = useCallback(async (productId: string) => {
+    const product = allProducts.find(item => item.id === productId);
+    if (!product || !catalogueProductIds.has(productId)) {
+      throw new Error('This product is not part of the shared catalogue.');
+    }
+    await saveCatalogueProduct(product, false, true);
+  }, [allProducts, catalogueProductIds, saveCatalogueProduct]);
+  const restoreCatalogueProduct = useCallback(async (product: MonsterProduct) => {
+    await saveCatalogueProduct(product, false, false);
+  }, [saveCatalogueProduct]);
 
   const getItem = useCallback((productId: string) => collection[productId], [collection]);
 
@@ -467,7 +658,9 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
     try {
       const data = JSON.parse(json);
       if (data.collection && typeof data.collection === 'object') {
-        setCollection(data.collection);
+        setCollection(normalizeDuplicateProductIds(
+          data.collection as Record<string, UserCollectionItem>
+        ));
         if (Array.isArray(data.customProducts)) {
           setCustomProducts(parseCustomProducts(JSON.stringify(data.customProducts)));
         }
@@ -496,8 +689,12 @@ export function CollectionProvider({ children }: { children: ReactNode }) {
   return (
     <CollectionContext.Provider
       value={{
-        collection, customProducts, achievements, oledMode, toggleOled, syncStatus, syncError, retryCloudSync,
-        getAllProducts, addCustomProduct,
+        collection, customProducts, sharedCatalogueProducts, deletedCatalogueProducts,
+        hiddenCatalogueProducts, catalogueSyncError,
+        achievements, oledMode, toggleOled, syncStatus, syncError, retryCloudSync,
+        getAllProducts, addCustomProduct, addCatalogueProduct, updateCatalogueProduct,
+        removeCatalogueProduct, hideCatalogueProduct,
+        restoreCatalogueProduct, isCatalogueProduct,
         getItem, markCollected, removeFromCollection,
         addDuplicate, removeDuplicate,
         updateRating, updateNotes, updatePersonalImage,
